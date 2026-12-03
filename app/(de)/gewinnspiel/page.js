@@ -9,8 +9,9 @@ export default function GewinnspielPage() {
     <main className="legal-page">
       <div className="legal-inner">
         <a href="/" className="legal-back">← Zurück zur Startseite</a>
-        <div className="eyebrow">Rechtliches</div>
-        <h1>Teilnahmebedingungen Gewinnspiel Sushi-Box</h1>
+        <div className="eyebrow">Teilnahmebedingungen</div>
+        <h1>Gewinnspiel</h1>
+        <p>Sushi-Boxen für Heiligabend und Silvester, Instagram @neo_bar_restaurant, Dezember 2026</p>
 
         <h2>Veranstalter</h2>
         <p>
