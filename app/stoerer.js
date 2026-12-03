@@ -39,12 +39,12 @@ export const BW_BIS = '2026-12-06';
 const BW_STORIES = 'https://gastronaut.ai/vouchers/blisscatering';
 const BW_ADVENT = 'https://adventskalender.bliss-group.de';
 const BW_TEXT = {
-  de: { titel: 'Black Week', datum: '29.11. bis 6.12.', zeilen: [
+  de: { titel: 'Black Week', datum: 'Nur noch bis 6.12.', zeilen: [
     ['NEO', '20&nbsp;% mehr Wert ab 100&nbsp;€ Gutschein, nur vor Ort im NEO'],
     ['STORIES', '20&nbsp;% auf Gutscheine für Mittwoch und Donnerstag, 140&nbsp;€ statt 175&nbsp;€', BW_STORIES],
     ['Adventskalender', '199&nbsp;€ statt 249&nbsp;€', BW_ADVENT],
   ] },
-  en: { titel: 'Black Week', datum: '29 Nov to 6 Dec', zeilen: [
+  en: { titel: 'Black Week', datum: 'Only until 6 Dec', zeilen: [
     ['NEO', '20&nbsp;% extra value on vouchers from €100, in-house only'],
     ['STORIES', '20&nbsp;% off vouchers for Wednesday and Thursday, €140 instead of €175', BW_STORIES],
     ['Advent calendar', '€199 instead of €249', BW_ADVENT],

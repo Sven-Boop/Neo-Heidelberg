@@ -5371,6 +5371,8 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
 .stoe-bw-kopf { padding: 26px 32px 24px 44px; }
 .stoe-bw-titel { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; color: #F5F5F2; white-space: nowrap; }
 .stoe-bw-datum { margin: 6px 0 0; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--fg-soft); }
+/* Endspurt Black Week (03.12.2026, Sven „ja“): „Nur noch bis 6.12.“ statt „29.11. bis 6.12.“, kräftig in Textfarbe, keine neue Akzentfarbe */
+.stoe-bw-datum { font-weight: 700; color: #F5F5F2; }
 .stoe-bw-liste { list-style: none; margin: 0; padding: 24px 72px 22px 44px; }
 .stoe-bw-liste li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); column-gap: 16px; padding: 3px 0; font-size: 14px; line-height: 1.45; }
 .stoe-bw-haus { font-weight: 900; color: #F5F5F2; white-space: nowrap; }
