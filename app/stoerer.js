@@ -178,9 +178,13 @@ function alleHtml(z, lang) {
     .join('')}</ul></div>`).join('');
 }
 
+// Seit 03.12.2026 (Sven: „silvester muß voll werden“): Der Kalender steht in einem eigenen Raster (.stoe-raster), der
+// Silvester-Streifen (.stoe-sv) darunter direkt in der Karte und klebt unten im Fenster (position sticky), solange der
+// Kalender nicht ganz hineinpasst. Vorher lag er am Handy erst nach rund 600 px Scrollen im Fenster.
 function adventKarte(z, svHref, lang) {
   return `<div class="stoe-karte stoe-karte-advent" data-art="advent" data-bis="${ADVENT_BIS}" role="dialog" aria-modal="true" aria-labelledby="stoe-titel-advent" tabindex="-1">
     ${zuKnopf(z)}
+    <div class="stoe-raster">
     ${blackWeekHtml(lang)}
     <div class="stoe-medium"><video class="stoe-video" muted playsinline loop autoplay preload="none" aria-hidden="true" data-src-hoch="${VIDEO.hoch}" data-src-quer="${VIDEO.quer}" data-poster-hoch="${VIDEO.posterHoch}" data-poster-quer="${VIDEO.posterQuer}"></video><button type="button" class="stoe-ton" data-stoe-ton aria-pressed="false" data-an="${z.tonAn}" data-aus="${z.tonAus}" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path class="stoe-ton-laut" d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="stoe-ton-welle" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="stoe-ton-strich" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="stoe-ton-text">${z.tonAn}</span></button></div>
     <div class="stoe-kopf">
@@ -206,6 +210,7 @@ function adventKarte(z, svHref, lang) {
     <div class="stoe-alle-liste" id="stoe-alle-liste" hidden>
       ${alleHtml(z, lang)}
       <p class="stoe-summe sv-pk">${pk(z.zusammen)}</p>
+    </div>
     </div>
     <div class="stoe-sv">
       <div class="stoe-sv-medium"><img class="stoe-bild" data-src="${SILVESTER_BILD}" alt="" width="1067" height="600" decoding="async"></div>

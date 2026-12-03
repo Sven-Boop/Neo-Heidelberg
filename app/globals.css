@@ -5401,6 +5401,28 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
   .stoe-bw-haus { display: block; font-size: 11px; letter-spacing: .04em; }
 }
 @media (prefers-reduced-motion: reduce) { .stoe, .stoe.stoe-geht, .stoe-karte, .stoe.stoe-geht .stoe-karte, .stoe-zu { transition: none; } .stoe-karte { transform: none; } }
+/* Silvester immer im Blick (03.12.2026, Sven: „silvester muß voll werden“): Die Kalender-Karte scrollt als Block, der Kalender
+   steht im eigenen Raster (.stoe-raster, gleiche Spalten wie vorher), der Silvester-Streifen folgt direkt in der Karte und klebt
+   unten im Fenster, solange der Kalender nicht ganz hineinpasst. Am Handy als schmale Leiste: Schriftzug, Preis, Knopf daneben. */
+.stoe-karte-advent { display: block; }
+.stoe-raster { display: grid; grid-template-columns: 400px 1fr; }
+.stoe-karte-advent .stoe-sv { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -14px 30px rgba(0,0,0,.5); }
+@media (min-width: 1000px) { .stoe-raster { grid-template-columns: 320px minmax(0, 1fr) 390px; } }
+@media (min-width: 1000px) and (max-width: 1179px) { .stoe-raster { grid-template-columns: 250px minmax(0, 1fr) 330px; } }
+@media (max-width: 899px) {
+  .stoe-raster { grid-template-columns: 1fr; }
+  .stoe-karte-advent .stoe-sv { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 14px; align-items: center; padding: 12px 14px 13px 20px; border-top: 1px solid rgba(255,255,255,.16); }
+  .stoe-karte-advent .stoe-sv-medium { display: none; }
+  .stoe-karte-advent .stoe-sv-kicker, .stoe-karte-advent .stoe-sv-titel, .stoe-karte-advent .stoe-sv-info { grid-column: 1; }
+  .stoe-karte-advent .stoe-sv-kicker { margin: 0 0 5px; font-size: 9px; }
+  .stoe-karte-advent .stoe-sv-titel { margin: 0 0 4px; font-size: 17px; line-height: 1.08; }
+  .stoe-karte-advent .stoe-sv-z { display: block; }
+  .stoe-karte-advent .stoe-sv-info { margin: 0; font-size: 12px; }
+  .stoe-karte-advent .stoe-sv-info .sv-tl:not(.sv-mit) { display: none; }
+  .stoe-karte-advent .stoe-sv-info .sv-mit { margin-left: 0; }
+  .stoe-karte-advent .stoe-sv-info .sv-mit .sv-sep { display: none; }
+  .stoe-karte-advent .stoe-knopf-sv { grid-column: 2; grid-row: 1 / 4; width: auto; height: 46px; margin: 0; padding: 0 14px; font-size: 11px; letter-spacing: .14em; gap: .7em; background: var(--sv-paris); color: #161b22; }
+}
 
 /* Silvester: Weinbegleitung (10.11.2026), Karte links wie die Menükarten, Text rechts (Handy: darunter) */
 .sv-wein-text { min-width: 0; padding-top: 4px; }
