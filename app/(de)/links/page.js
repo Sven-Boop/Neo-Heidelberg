@@ -53,7 +53,6 @@ const serverJetzt = () => (process.env.LINKS_TEST_JETZT ? Date.parse(process.env
 export default function LinksSeite() {
   const jetzt = serverJetzt();
   const knoepfe = KNOEPFE.filter((k) => sichtbarAm(k, jetzt));
-  const gewinnspiel = sichtbarAm(GEWINNSPIEL, jetzt) ? GEWINNSPIEL : null;
   return (
     <main className="links-seite">
       <div className="links-inner">
@@ -61,7 +60,7 @@ export default function LinksSeite() {
           <img src="/img/neo-logo-weiss.png" alt="NEO Bar & Restaurant" width="112" height="112" />
         </a>
         <p className="links-ort">Bar &amp; Restaurant, Zollhofgarten 2, Heidelberg</p>
-        <Knoepfe knoepfe={knoepfe} gewinnspiel={gewinnspiel} start={jetzt} />
+        <Knoepfe knoepfe={knoepfe} gewinnspiel={GEWINNSPIEL} start={jetzt} />
         <a href="/" className="links-web">neo-heidelberg.de</a>
       </div>
     </main>
