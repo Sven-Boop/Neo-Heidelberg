@@ -5561,3 +5561,18 @@ html.bliss-kino-offen, html.bliss-kino-offen body { overflow: hidden; }
 .links-hinweis { margin: 8px 2px 0; color: #a3aeb9; font-size: 13.5px; line-height: 1.45; }
 .links-web { margin-top: 48px; color: var(--fg-soft); font-size: 14px; border-bottom: 1px solid var(--line-bright); padding-bottom: 2px; }
 .links-web:hover { color: var(--accent); border-color: var(--accent); }
+.links-bedingungen { margin-top: 26px; color: #a3aeb9; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
+.links-bedingungen:hover, .links-bedingungen:focus-visible { color: var(--accent); }
+/* 05.12.2026: Auf der Bio-Seite deckte der Cookie-Hinweis am Handy die letzten Knöpfe ab. Dort ist er kompakter
+   (Knöpfe nebeneinander, kleinere Schrift), und die Seite rückt zusammen, solange er offen ist. Die Einwilligung
+   selbst bleibt unverändert (gleiche Knöpfe, gleiche Texte). */
+@media (max-width: 900px) {
+  html.einw-offen:has(.links-seite) .einw-in { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  html.einw-offen:has(.links-seite) .einw-text { font-size: 12px; line-height: 1.4; }
+  html.einw-offen:has(.links-seite) .einw-knoepfe { grid-template-columns: 1fr 1fr; gap: 10px; }
+  html.einw-offen:has(.links-seite) .einw-knopf { min-height: 40px; padding: 0 12px; }
+  html.einw-offen .links-seite { padding-top: 28px; }
+  html.einw-offen .links-ort { margin-bottom: 26px; }
+  html.einw-offen .links-liste { gap: 16px; }
+  html.einw-offen .links-logo img { width: 88px; height: 88px; }
+}

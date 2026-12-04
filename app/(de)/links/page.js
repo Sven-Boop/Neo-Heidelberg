@@ -1,16 +1,18 @@
 // Bio-Link des Instagram-Kontos @neo_bar_restaurant im Dezember 2026 (Auftrag 04.12.2026, Paket für circa zwei):
 // www.neo-heidelberg.de/links bündelt die Ziele, auf die die Beiträge mit „Link in der Bio“ zeigen.
-// Die Sushi-Knöpfe verschwinden nach ihrem Bestellschluss von selbst, Silvester nach dem 31.12. (Europe/Berlin):
-// serverseitig beim Erzeugen (revalidate alle 5 Minuten) und zusätzlich im Browser (Skript unten), falls eine
-// ältere Fassung im Zwischenspeicher liegt. Danach bleiben Tisch reservieren und Gutschein.
-// Nicht in Navigation oder Sitemap verlinkt, noindex.
+// Die Sushi-Knöpfe verschwinden nach ihrem Bestellschluss, Silvester nach dem 31.12. (Zeiten mit fester
+// Zeitzone +01:00 = Europe/Berlin im Dezember). Die Seite wird bei jedem Aufruf frisch erzeugt (force-dynamic)
+// und im Browser nach dem Laden noch einmal gefiltert (Knoepfe.js). Bis 31.12. ist „Silvester buchen“ der
+// Hauptknopf, danach „Tisch reservieren“. Nicht in Navigation oder Sitemap verlinkt, noindex.
 import { SILVESTER_BUCHEN } from '../../silvester';
+import Knoepfe from './Knoepfe';
+import { sichtbarAm } from './zeit';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'NEO Bar & Restaurant Heidelberg · Links',
-  description: 'Tisch reservieren, Silvester buchen, Sushi-Box bestellen und Gutschein verschenken im NEO Heidelberg.',
+  description: 'Silvester buchen, Tisch reservieren, Sushi & Sashimi Box bestellen und Gutschein verschenken im NEO Heidelberg.',
   robots: { index: false, follow: true },
   alternates: { canonical: 'https://www.neo-heidelberg.de/links' },
 };
@@ -18,20 +20,21 @@ export const metadata = {
 const UTM = 'utm_source=instagram&utm_medium=bio';
 const mit = (url, kampagne) => `${url}${url.includes('?') ? '&' : '?'}${UTM}${kampagne ? `&utm_campaign=${kampagne}` : ''}`;
 
-// bis = letzter Zeitpunkt, an dem der Knopf noch steht (Europe/Berlin, Dezember = MEZ +01:00)
+// ab/bis = von wann bis wann der Eintrag steht (bis = erster Zeitpunkt ohne ihn). „\u00a0“ hält Zeitangaben zusammen.
+const NB = '\u00a0'; // geschütztes Leerzeichen
 const KNOEPFE = [
-  { id: 'tisch', text: 'Tisch reservieren', href: mit('https://reservation.gastronaut.ai/neo-heidelberg') },
   {
-    id: 'silvester', text: 'Silvester buchen', hinweis: 'Paris meets San Sebastián, 31.12. ab 18 Uhr. Im Kalender den 31.12. wählen',
+    id: 'silvester', text: 'Silvester buchen', hinweis: `Paris meets San Sebastián, 31.12. ab${NB}18${NB}Uhr. Im Kalender den 31.12. wählen`,
     href: mit(SILVESTER_BUCHEN, 'silvester2026'), bis: '2027-01-01T00:00:00+01:00',
   },
+  { id: 'tisch', text: 'Tisch reservieren', href: mit('https://reservation.gastronaut.ai/neo-heidelberg') },
   {
-    id: 'sushi-heiligabend', text: 'Sushi-Box für Heiligabend', hinweis: 'Bestellen bis 23.12., 20 Uhr. Abholung am 24.12. von 12 bis 13 Uhr',
+    id: 'sushi-heiligabend', text: 'Sushi & Sashimi Box für Heiligabend', hinweis: `Bestellen bis 23.12., 20${NB}Uhr. Abholung am 24.12. von 12${NB}bis${NB}13${NB}Uhr`,
     href: mit('https://reservation.gastronaut.ai/neo-heidelberg?date=2026-12-24&occassion=silvester-zum-mitnehmen&guests=2', 'sushibox2026'),
     bis: '2026-12-23T20:00:00+01:00',
   },
   {
-    id: 'sushi-silvester', text: 'Sushi-Box für Silvester', hinweis: 'Bestellen bis 30.12., 20 Uhr. Abholung am 31.12. von 14 bis 16 Uhr',
+    id: 'sushi-silvester', text: 'Sushi & Sashimi Box für Silvester', hinweis: `Bestellen bis 30.12., 20${NB}Uhr. Abholung am 31.12. von 14${NB}bis${NB}16${NB}Uhr`,
     href: mit('https://reservation.gastronaut.ai/neo-heidelberg?date=2026-12-31&occassion=silvester-zum-mitnehmen&guests=2', 'sushibox2026'),
     bis: '2026-12-30T20:00:00+01:00',
   },
@@ -41,11 +44,16 @@ const KNOEPFE = [
   },
 ];
 
-const AUSBLENDEN = `(function(){var j=Date.now();var l=document.querySelectorAll('[data-bis]');for(var i=0;i<l.length;i++){if(j>=Date.parse(l[i].getAttribute('data-bis')))l[i].remove();}})();`;
+// Kleiner Textlink, solange ein Gewinnspiel läuft (Heiligabend ab 13.12., Silvester bis Nachrücken 30.12.)
+const GEWINNSPIEL = { text: 'Teilnahmebedingungen Gewinnspiel', href: '/gewinnspiel', ab: '2026-12-13T00:00:00+01:00', bis: '2026-12-31T00:00:00+01:00' };
+
+// Nur für lokale Tests mit vorgestellter Uhr (z. B. LINKS_TEST_JETZT=2026-12-24T09:00:00+01:00), live nie gesetzt
+const serverJetzt = () => (process.env.LINKS_TEST_JETZT ? Date.parse(process.env.LINKS_TEST_JETZT) : Date.now());
 
 export default function LinksSeite() {
-  const jetzt = Date.now();
-  const sichtbar = KNOEPFE.filter((k) => !k.bis || jetzt < Date.parse(k.bis));
+  const jetzt = serverJetzt();
+  const knoepfe = KNOEPFE.filter((k) => sichtbarAm(k, jetzt));
+  const gewinnspiel = sichtbarAm(GEWINNSPIEL, jetzt) ? GEWINNSPIEL : null;
   return (
     <main className="links-seite">
       <div className="links-inner">
@@ -53,20 +61,9 @@ export default function LinksSeite() {
           <img src="/img/neo-logo-weiss.png" alt="NEO Bar & Restaurant" width="112" height="112" />
         </a>
         <p className="links-ort">Bar &amp; Restaurant, Zollhofgarten 2, Heidelberg</p>
-        <ul className="links-liste">
-          {sichtbar.map((k, i) => (
-            <li key={k.id} data-bis={k.bis || undefined}>
-              <a href={k.href} target="_blank" rel="noopener" className={`links-knopf${i === 0 ? ' links-knopf-erst' : ''}`} data-link={k.id}>
-                <span className="links-text">{k.text}</span>
-                <span className="links-pfeil" aria-hidden="true">→</span>
-              </a>
-              {k.hinweis ? <p className="links-hinweis">{k.hinweis}</p> : null}
-            </li>
-          ))}
-        </ul>
+        <Knoepfe knoepfe={knoepfe} gewinnspiel={gewinnspiel} start={jetzt} />
         <a href="/" className="links-web">neo-heidelberg.de</a>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: AUSBLENDEN }} />
     </main>
   );
 }
