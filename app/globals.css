@@ -5541,3 +5541,23 @@ html.bliss-kino-offen, html.bliss-kino-offen body { overflow: hidden; }
 .bliss-kino-zu span { display: block; margin-top: -2px; }
 .bliss-kino-zu:hover, .bliss-kino-zu:focus-visible { background: #fff; color: #161b22; outline: none; }
 @media (prefers-reduced-motion: reduce) { .bliss-kino, .bliss-kino-zu { transition: none; } }
+
+/* ==================== LINKS (Instagram-Bio, Dezember 2026) ==================== */
+.links-seite { min-height: 100vh; min-height: 100svh; padding: clamp(48px, 9vh, 96px) 22px 56px; display: flex; justify-content: center; }
+.links-inner { width: 100%; max-width: 460px; display: flex; flex-direction: column; align-items: center; }
+.links-logo img { width: 112px; height: 112px; }
+.links-ort { margin: 18px 0 40px; color: var(--fg-soft); font-size: 15px; text-align: center; }
+.links-liste { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 22px; }
+.links-knopf {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 0 22px; border: 1px solid var(--line-bright); border-radius: 4px;
+  background: var(--bg-elev); color: var(--fg); font-size: 17px; font-weight: 700; letter-spacing: 0.01em;
+  transition: border-color .2s, background .2s;
+}
+.links-knopf:hover, .links-knopf:focus-visible { border-color: var(--accent); background: var(--bg-card); }
+.links-knopf-erst { background: var(--accent); border-color: var(--accent); color: #11161c; }
+.links-knopf-erst:hover, .links-knopf-erst:focus-visible { background: var(--accent-hi); border-color: var(--accent-hi); }
+.links-pfeil { font-weight: 400; font-size: 20px; }
+.links-hinweis { margin: 8px 2px 0; color: #a3aeb9; font-size: 13.5px; line-height: 1.45; }
+.links-web { margin-top: 48px; color: var(--fg-soft); font-size: 14px; border-bottom: 1px solid var(--line-bright); padding-bottom: 2px; }
+.links-web:hover { color: var(--accent); border-color: var(--accent); }
