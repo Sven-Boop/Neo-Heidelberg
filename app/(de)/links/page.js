@@ -62,6 +62,9 @@ export default function LinksSeite() {
         <p className="links-ort">Bar &amp; Restaurant, Zollhofgarten 2, Heidelberg</p>
         <Knoepfe knoepfe={knoepfe} gewinnspiel={GEWINNSPIEL} start={jetzt} />
         <a href="/" className="links-web">neo-heidelberg.de</a>
+        <div className="links-fuss">
+          <a href="https://bliss-group.de" target="_blank" rel="noopener" className="bliss-haus">Ein Haus der BLISS&nbsp;Group</a>
+        </div>
       </div>
     </main>
   );

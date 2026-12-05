@@ -78,7 +78,7 @@ export default function GewinnspielPage() {
 
         <h2>Instagram</h2>
         <p>
-          Das Gewinnspiel steht in keiner Verbindung zu Instagram oder Meta und werden von Instagram
+          Das Gewinnspiel steht in keiner Verbindung zu Instagram oder Meta und wird von Instagram
           weder gesponsert, unterstützt noch organisiert. Ansprechpartner ist allein der
           Veranstalter.
         </p>
@@ -91,6 +91,10 @@ export default function GewinnspielPage() {
         </p>
 
         <p>Stand: Dezember 2026</p>
+
+        <div className="legal-fuss">
+          <a href="https://bliss-group.de" target="_blank" rel="noopener" className="bliss-haus">Ein Haus der BLISS&nbsp;Group</a>
+        </div>
       </div>
     </main>
   );
