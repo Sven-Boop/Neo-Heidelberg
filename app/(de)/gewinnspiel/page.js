@@ -4,7 +4,7 @@ export const metadata = {
 };
 
 // Ein Gewinnspiel Sushi-Box auf Instagram, Dezember 2026 (Sven 05.12.2026: „dann mach gewinnspiel bis 17.12“):
-// Post 13.12., Schluss 17.12. 23:59, Auslosung 18.12., je eine Box für Heiligabend und für Silvester. Ab 18.
+// Post 12.12. (bis 07.12. geplant 13.12.), Schluss 17.12. 23:59, Auslosung 18.12., je eine Box für Heiligabend und für Silvester. Ab 18.
 export default function GewinnspielPage() {
   return (
     <main className="legal-page">
@@ -25,7 +25,7 @@ export default function GewinnspielPage() {
 
         <h2>Zeitraum</h2>
         <p>
-          Der Gewinnspiel-Beitrag erscheint am 13.12.2026. Teilnahme bis Donnerstag, 17.12.2026, um
+          Der Gewinnspiel-Beitrag erscheint am 12.12.2026. Teilnahme bis Donnerstag, 17.12.2026, um
           23:59 Uhr, Auslosung am Freitag, 18.12.2026. Kommentare, die nach dem Teilnahmeschluss eingehen, nehmen nicht teil.
         </p>
 
