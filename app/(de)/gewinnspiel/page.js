@@ -26,8 +26,7 @@ export default function GewinnspielPage() {
         <h2>Zeitraum</h2>
         <p>
           Der Gewinnspiel-Beitrag erscheint am 13.12.2026. Teilnahme bis Donnerstag, 17.12.2026, um
-          23:59 Uhr, Auslosung am Freitag, 18.12.2026, Antwort der Gewinner bis Sonntag, 20.12.2026,
-          um 18 Uhr. Kommentare, die nach dem Teilnahmeschluss eingehen, nehmen nicht teil.
+          23:59 Uhr, Auslosung am Freitag, 18.12.2026. Kommentare, die nach dem Teilnahmeschluss eingehen, nehmen nicht teil.
         </p>
 
         <h2>So nehmt ihr teil</h2>
@@ -51,8 +50,8 @@ export default function GewinnspielPage() {
           Wir verlosen zwei Gewinne, je eine Sushi &amp; Sashimi Box für 2 Personen: eine für
           Heiligabend, abzuholen nur am 24.12.2026 von 12 bis 13 Uhr, und eine für Silvester,
           abzuholen nur am 31.12.2026 von 14 bis 16 Uhr. Jede Person kann höchstens eine Box gewinnen.
-          Abgeholt wird im NEO, Zollhofgarten 2, 69115 Heidelberg, zur genannten Zeit. Abholen
-          kann auch eine andere Person, wenn ihr uns vorher ihren Namen nennt. Eine Lieferung, eine
+          Abgeholt wird im NEO, Zollhofgarten 2, 69115 Heidelberg, zur genannten Zeit. Bei der Abholung zeigt ihr unsere
+          Gewinn-Nachricht auf Instagram vor, abholen kann auch eine andere Person mit dieser Nachricht. Eine Lieferung, eine
           Barauszahlung oder ein Tausch sind nicht möglich. Wird eine Box nicht zur genannten Zeit
           abgeholt, verfällt der Gewinn.
         </p>
@@ -62,15 +61,14 @@ export default function GewinnspielPage() {
           Am 18.12.2026 losen wir für jeden Tag unter den gültigen Teilnahmen, die diesen Tag nennen,
           per Zufall eine Gewinnerin oder einen Gewinner aus. Wer keinen Tag oder beide nennt, nimmt
           an beiden Auslosungen teil. Die Gewinner benachrichtigen wir per Instagram-Nachricht vom
-          Konto @neo_bar_restaurant. Wer bis Sonntag, 20.12.2026, um 18 Uhr
-          nicht antwortet, verliert den Gewinn, und wir losen neu aus. Wir fragen nie nach Bank-,
+          Konto @neo_bar_restaurant. Eine Antwort ist nicht nötig, die Box liegt zur Abholzeit
+          bereit. Wir fragen nie nach Bank-,
           Karten- oder Zugangsdaten und schicken keine Links, auf denen ihr Daten eingeben sollt.
         </p>
 
         <h2>Datenschutz</h2>
         <p>
-          Für das Gewinnspiel verarbeiten wir euren Instagram-Namen und euren Kommentar, bei den
-          Gewinnern zusätzlich den Namen für die Abholung. Wir nutzen die Daten nur, um das
+          Für das Gewinnspiel verarbeiten wir euren Instagram-Namen und euren Kommentar. Wir nutzen die Daten nur, um das
           Gewinnspiel durchzuführen und die Gewinne zu übergeben, geben sie nicht an Dritte weiter
           und löschen sie spätestens am 31.01.2027. Die Namen der Gewinner veröffentlichen wir nicht.
           Eure Rechte auf Auskunft, Berichtigung, Löschung und Widerspruch und alles Weitere steht in
