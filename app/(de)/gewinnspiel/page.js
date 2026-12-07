@@ -12,7 +12,7 @@ export default function GewinnspielPage() {
         <a href="/" className="legal-back">← Zurück zur Startseite</a>
         <div className="eyebrow">Teilnahmebedingungen</div>
         <h1>Gewinnspiel</h1>
-        <p>Sushi-Boxen für Heiligabend und für Silvester, Instagram @neo_bar_restaurant, Dezember 2026</p>
+        <p>Sushi &amp; Sashimi Boxen für Heiligabend und für Silvester, Instagram @neo_bar_restaurant, Dezember 2026</p>
 
         <h2>Veranstalter</h2>
         <p>
@@ -60,8 +60,9 @@ export default function GewinnspielPage() {
         <h2>Auslosung und Benachrichtigung</h2>
         <p>
           Am 18.12.2026 losen wir für jeden Tag unter den gültigen Teilnahmen, die diesen Tag nennen,
-          per Zufall eine Gewinnerin oder einen Gewinner aus und benachrichtigen sie per
-          Instagram-Nachricht vom Konto @neo_bar_restaurant. Wer bis Sonntag, 20.12.2026, um 18 Uhr
+          per Zufall eine Gewinnerin oder einen Gewinner aus. Wer keinen Tag oder beide nennt, nimmt
+          an beiden Auslosungen teil. Die Gewinner benachrichtigen wir per Instagram-Nachricht vom
+          Konto @neo_bar_restaurant. Wer bis Sonntag, 20.12.2026, um 18 Uhr
           nicht antwortet, verliert den Gewinn, und wir losen neu aus. Wir fragen nie nach Bank-,
           Karten- oder Zugangsdaten und schicken keine Links, auf denen ihr Daten eingeben sollt.
         </p>
