@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'NEO Bar & Restaurant Heidelberg · Links',
-  description: 'Silvester buchen, Tisch reservieren, Sushi & Sashimi Box bestellen und Gutschein verschenken im NEO Heidelberg.',
+  description: 'Silvester buchen, Tisch reservieren, Gutschein verschenken, Sushi & Sashimi Box bestellen, Firmenfeier und Hochzeit anfragen im NEO Heidelberg.',
   robots: { index: false, follow: true },
   alternates: { canonical: 'https://www.neo-heidelberg.de/links' },
 };
@@ -22,11 +22,20 @@ const mit = (url, kampagne) => `${url}${url.includes('?') ? '&' : '?'}${UTM}${ka
 
 // ab/bis = von wann bis wann der Eintrag steht (bis = erster Zeitpunkt ohne ihn). „\u00a0“ hält Zeitangaben zusammen.
 const NB = '\u00a0'; // geschütztes Leerzeichen
+// Reihenfolge seit 08.12.2026 (Schlussprüfung Dezember-Paket): Der Gutschein steht bis Heiligabend auf Platz 2
+// (Weihnachtsgeschäft), danach wieder am Ende. Neu „Firmenfeier anfragen“ und „Hochzeit 2027 anfragen“, weil die
+// Beiträge vom 16.12. und 25.12. mit „Link in der Bio“ darauf zeigen. „Silvester buchen“ öffnet den 31.12. direkt.
+const GUTSCHEIN = {
+  text: 'Gutschein verschenken', hinweis: 'In jeder Höhe, kommt sofort per Mail',
+  href: mit('https://www.gastroguide.de/api-v1/widget/voucher/?id=MjM2NjE4&mode=widgetLayer&font=TGF0bw==&mainColor=AAC8DA&value=0&darkMode=0'),
+};
+const NACH_HEILIGABEND = '2026-12-25T00:00:00+01:00';
 const KNOEPFE = [
   {
-    id: 'silvester', text: 'Silvester buchen', hinweis: `Paris meets San Sebastián, 31.12. ab${NB}18${NB}Uhr. Im Kalender den 31.12. wählen`,
+    id: 'silvester', text: 'Silvester buchen', hinweis: `Paris meets San Sebastián, 31.12. ab${NB}18${NB}Uhr, Menü um${NB}19${NB}Uhr`,
     href: mit(SILVESTER_BUCHEN, 'silvester2026'), bis: '2027-01-01T00:00:00+01:00',
   },
+  { id: 'gutschein-oben', ...GUTSCHEIN, bis: NACH_HEILIGABEND },
   { id: 'tisch', text: 'Tisch reservieren', href: mit('https://reservation.gastronaut.ai/neo-heidelberg') },
   {
     id: 'sushi-heiligabend', text: 'Sushi & Sashimi Box für Heiligabend', hinweis: `Bestellen bis 23.12., 20${NB}Uhr. Abholung am 24.12. von 12${NB}bis${NB}13${NB}Uhr`,
@@ -38,10 +47,9 @@ const KNOEPFE = [
     href: mit('https://reservation.gastronaut.ai/neo-heidelberg?date=2026-12-31&occassion=silvester-zum-mitnehmen&guests=2', 'sushibox2026'),
     bis: '2026-12-30T20:00:00+01:00',
   },
-  {
-    id: 'gutschein', text: 'Gutschein verschenken', hinweis: 'In jeder Höhe, kommt sofort per Mail',
-    href: mit('https://www.gastroguide.de/api-v1/widget/voucher/?id=MjM2NjE4&mode=widgetLayer&font=TGF0bw==&mainColor=AAC8DA&value=0&darkMode=0'),
-  },
+  { id: 'firmenfeier', text: 'Firmenfeier anfragen', hinweis: 'Bis 199 Gäste, auch nur die Bar exklusiv', href: mit('https://www.neo-heidelberg.de/firmenfeier', 'feiern') },
+  { id: 'hochzeit', text: 'Hochzeit 2027 anfragen', hinweis: 'Noch wenige Termine frei', href: mit('https://hochzeit.bliss-group.de/neo', 'hochzeit2027') },
+  { id: 'gutschein', ...GUTSCHEIN, ab: NACH_HEILIGABEND },
 ];
 
 // Kleiner Textlink, solange das Gewinnspiel läuft: vom Post am 13.12. bis zur Auslosung am 18.12. (Sven 05.12.2026)
