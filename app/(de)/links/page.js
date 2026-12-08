@@ -52,8 +52,8 @@ const KNOEPFE = [
   { id: 'gutschein', ...GUTSCHEIN, ab: NACH_HEILIGABEND },
 ];
 
-// Kleiner Textlink, solange das Gewinnspiel läuft: vom Post am 13.12. bis zur Auslosung am 18.12. (Sven 05.12.2026)
-const GEWINNSPIEL = { text: 'Teilnahmebedingungen Gewinnspiel', href: '/gewinnspiel', ab: '2026-12-13T00:00:00+01:00', bis: '2026-12-19T00:00:00+01:00' };
+// Kleiner Textlink, solange das Gewinnspiel läuft: vom Post am Sa 12.12. (seit der Umplanung, vorher 13.12.) bis zur Auslosung am 18.12. (Sven 05.12.2026)
+const GEWINNSPIEL = { text: 'Teilnahmebedingungen Gewinnspiel', href: '/gewinnspiel', ab: '2026-12-12T00:00:00+01:00', bis: '2026-12-19T00:00:00+01:00' };
 
 // Nur für lokale Tests mit vorgestellter Uhr (z. B. LINKS_TEST_JETZT=2026-12-24T09:00:00+01:00), live nie gesetzt
 const serverJetzt = () => (process.env.LINKS_TEST_JETZT ? Date.parse(process.env.LINKS_TEST_JETZT) : Date.now());
