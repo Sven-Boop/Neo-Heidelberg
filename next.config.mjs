@@ -26,6 +26,10 @@ const nextConfig = {
       // QR-Code der gedruckten Winterkarte zeigt auf /menu (englische Online-Karte). Handys mit
       // Deutsch als erster Sprache landen gleich auf der deutschen Online-Karte (Sven 29.10.2026).
       // Der Wert gilt für den ganzen Kopf (^…$), „en-GB,en;q=0.9,de;q=0.8“ bleibt also englisch.
+      // Der Link in der Instagram-Bio von neo_bar_restaurant lautet „/%23eventanfrage“ (ein kodiertes #)
+      // und lief ins Leere (404). Im Dezember verweisen die Beiträge auf den „Link in der Bio“:
+      // darum führt diese Adresse auf die Link-Seite mit den Knöpfen (09.12.2026).
+      { source: '/%23:anker', destination: '/links', permanent: false },
       {
         source: '/menu',
         has: [{ type: 'header', key: 'accept-language', value: 'de.*' }],
