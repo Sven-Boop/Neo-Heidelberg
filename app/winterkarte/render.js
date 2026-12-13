@@ -61,7 +61,7 @@ const T = {
       p: 'Die komplette Winterkarte, die Getränkekarte und die englische Version — bequem zum Download, falls ihr was zum Mitnehmen braucht.',
       links: [
         ['/pdf/speisekarte.pdf', 'Speisekarte PDF'],
-        ['/menu/', 'Menu English'],
+        ['/en/menu', 'Menu English'],
         ['/pdf/getraenkekarte.pdf', 'Getränkekarte'],
       ],
     },

@@ -290,7 +290,7 @@ function formularHtml(s) {
       <input type="hidden" name="lang" value="de">
       <div class="af-foot">
         <button type="submit" class="btn primary af-submit">Anfrage senden</button>
-        <p class="af-note">Eure Angaben nutzen wir nur, um die Anfrage zu bearbeiten. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+        <p class="af-note">Eure Angaben nutzen wir nur, um die Anfrage zu bearbeiten. Mehr dazu in der <a href="/datenschutz">Datenschutzerklärung</a>.</p>
       </div>
       <div class="af-status" role="status" aria-live="polite"></div>
     </form>

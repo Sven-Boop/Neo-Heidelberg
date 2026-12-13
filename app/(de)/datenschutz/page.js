@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Datenschutzerklärung — NEO Bar & Restaurant Heidelberg',
   robots: { index: false },
+  alternates: { canonical: 'https://www.neo-heidelberg.de/datenschutz' },
 };
 
 export default function DatenschutzPage() {

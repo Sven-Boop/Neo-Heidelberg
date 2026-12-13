@@ -17,7 +17,7 @@ export default function DatenschutzEN() {
 
         <p style={{ opacity: 0.7 }}>
           This is an English courtesy translation. The legally binding version is the{' '}
-          <a href="/datenschutz/">German Datenschutzerklärung</a>.
+          <a href="/datenschutz">German Datenschutzerklärung</a>.
         </p>
 
         <h2>1. Controller</h2>

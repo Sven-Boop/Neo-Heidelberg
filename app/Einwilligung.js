@@ -43,8 +43,8 @@ const TEXTE = {
     impressum: "Impressum",
     ja: "Akzeptieren",
     nein: "Ablehnen",
-    linkDatenschutz: "/datenschutz/",
-    linkImpressum: "/impressum/",
+    linkDatenschutz: "/datenschutz",
+    linkImpressum: "/impressum",
   },
   en: {
     region: "Cookie notice",
@@ -54,8 +54,8 @@ const TEXTE = {
     impressum: "Imprint",
     ja: "Accept",
     nein: "Decline",
-    linkDatenschutz: "/en/datenschutz/",
-    linkImpressum: "/en/impressum/",
+    linkDatenschutz: "/en/datenschutz",
+    linkImpressum: "/en/impressum",
   },
 };
 // /menu = englische Online-Karte (QR-Code der gedruckten Karte, 29.10.2026)

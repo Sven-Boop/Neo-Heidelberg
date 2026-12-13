@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Impressum — NEO Bar & Restaurant Heidelberg',
   robots: { index: false },
+  alternates: { canonical: 'https://www.neo-heidelberg.de/impressum' },
 };
 
 export default function ImpressumPage() {

@@ -5585,3 +5585,8 @@ html.bliss-kino-offen, html.bliss-kino-offen body { overflow: hidden; }
   html.einw-offen .links-liste { gap: 16px; }
   html.einw-offen .links-logo img { width: 88px; height: 88px; }
 }
+
+/* Website-Check 13.12.2026: „Datenschutzerklärung“ lief am Handy rechts aus dem Bild (42 px Mindestgröße) */
+@media (max-width: 600px) {
+  .legal-inner h1 { font-size: clamp(22px, 6.8vw, 42px); }
+}

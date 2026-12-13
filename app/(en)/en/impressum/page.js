@@ -17,7 +17,7 @@ export default function ImpressumEN() {
 
         <p style={{ opacity: 0.7 }}>
           This is an English courtesy translation. The legally binding version is the{' '}
-          <a href="/impressum/">German Impressum</a>.
+          <a href="/impressum">German Impressum</a>.
         </p>
 
         <h2>Information pursuant to § 5 DDG</h2>

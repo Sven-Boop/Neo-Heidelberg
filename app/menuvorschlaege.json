@@ -1,9 +1,9 @@
 {
  "hinweis": "Automatisch erzeugt von scripts/menues-holen.mjs aus nwm:stand – nicht von Hand ändern.",
- "stand": 59,
+ "stand": 65,
  "kvRev": 229,
  "kvGeaendert": "2026-10-20T16:54:12.256Z",
- "vorlageStand": 59,
+ "vorlageStand": 65,
  "menues": [
   {
    "id": "chalet",
@@ -46,7 +46,7 @@
      "oder": true,
      "name": "Rehrücken",
      "beschreibung": "Trüffeljus · Sauce Béarnaise · Sellerie · Lauch · Walnuss",
-     "preis": "14 € Aufpreis"
+     "preis": "5 € Aufpreis"
     },
     {
      "art": "gang",
@@ -566,33 +566,62 @@
    "haus": "NEO",
    "ort": "NEO Heidelberg · Zollhofgarten 2",
    "zeilen": [
-    "Drei Gänge"
+    "Drei Gänge",
+    "Vorspeisen zum Teilen"
    ],
-   "preis": "85 €",
+   "preis": "89 €",
    "preisZusatz": "pro Person",
    "option": "",
    "bloecke": [
     {
+     "art": "rubrik",
+     "titel": "Vorweg"
+    },
+    {
      "art": "gang",
-     "nr": "Vorweg",
+     "nr": "",
      "name": "Gaues Brotvariation",
      "beschreibung": "Sylter Sauerteig · Rosmarin-Focaccia · Oliven-Ciabatta · Koji-Butter"
     },
     {
+     "art": "rubrik",
+     "titel": "Zum Start"
+    },
+    {
      "art": "gang",
-     "nr": "I",
+     "nr": "",
      "name": "Lachs Hoch²",
      "beschreibung": "Inside Out Roll · Lachsforelle vom Forellenhof Lenz · Kürbiskern-Mayo · gepickelter Rettich · Granny-Smith-Chutney · Edamame-Frischkäse-Crème · Lachsrogen · Schnittlauch"
     },
     {
      "art": "gang",
-     "nr": "II",
+     "nr": "",
+     "name": "Gebackene Büffel-Burrata",
+     "beschreibung": "Rote-Bete-Carpaccio · Portwein-Zwiebel-Marmelade · Walnüsse · Pommery Senf · Feldsalat · geeiste Birne"
+    },
+    {
+     "art": "gang",
+     "nr": "",
+     "name": "Edamame Trüffel",
+     "beschreibung": "Trüffel · Nussbutter · Meersalz · Trüffel-Crème"
+    },
+    {
+     "art": "rubrik",
+     "titel": "Hauptgang"
+    },
+    {
+     "art": "gang",
+     "nr": "",
      "name": "Roastbeef vom Pommerschen Simmentaler",
      "beschreibung": "250 g · im Ganzen rosa gebraten · Trüffeljus · Sauce Béarnaise · gegrillter Spitzkohl · Rosmarin-Kartoffeln"
     },
     {
+     "art": "rubrik",
+     "titel": "Dessert"
+    },
+    {
      "art": "gang",
-     "nr": "III",
+     "nr": "",
      "name": "Tiramisu 2.0",
      "beschreibung": "Kaffee-Mascarpone-Crème · getränkter Biskuitkern · Sauce von schwarzem Kakao · Schokoladen-Crumble · Zwetschgen-Ragout"
     },

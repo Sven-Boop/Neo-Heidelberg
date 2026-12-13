@@ -8,14 +8,14 @@ export default function NotFound() {
   const t = en
     ? {
         h1a: 'Page not ',
-        h1b: 'found.',
+        h1b: 'found',
         p: "This page doesn't exist — but a table with us does. Zollhofgarten 2, Heidelberg.",
         cta: 'To homepage',
         home: '/en',
       }
     : {
         h1a: 'Seite nicht ',
-        h1b: 'gefunden.',
+        h1b: 'gefunden',
         p: 'Diese Seite gibt es nicht — aber einen Tisch bei uns schon. Zollhofgarten 2, Heidelberg.',
         cta: 'Zur Startseite',
         home: '/',
