@@ -5,6 +5,7 @@ import { mitFeiernMenues } from './feiernMenues';
 import { mitKarte, mitSharingTeaser } from './winterkarte/render';
 import { mitSilvesterTeaser, SILVESTER } from './silvester';
 import { mitFilm } from './film';
+import { mitFeiertagen } from './zeitweiche';
 
 // Seit 17.10.2026 liefert jede deutsche Adresse nur ihren eigenen Inhalt aus (vorher bekamen
 // /speisekarte und /hochzeit die komplette Startseite und schalteten nur per CSS-Klasse um).
@@ -21,7 +22,8 @@ const KOPF = schneide('<!-- NAV -->', '<!-- HERO -->');
 // Startseite mit Wintermenüs im Abschnitt „Feiern im NEO“ (app/feiernMenues.js)
 // Silvester-Hinweis an <!--SILVESTER-TEASER--> (app/silvester.js, Entwurf 06.11.2026)
 // Link „Film ansehen“ im BLISS-Abschnitt und im Fuß (app/film.js)
-const START = mitFilm(mitSilvesterTeaser(mitSharingTeaser(mitFeiernMenues(schneide('<!-- HERO -->', '<div class="subpage" id="page-speisekarte">')), 'de'), 'de'), 'de');
+// Zeile „Feiertage“ im Kontaktteil an <!--FEIERTAGE--> (app/zeitweiche.js)
+const START = mitFeiertagen(mitFilm(mitSilvesterTeaser(mitSharingTeaser(mitFeiernMenues(schneide('<!-- HERO -->', '<div class="subpage" id="page-speisekarte">')), 'de'), 'de'), 'de'), 'de');
 // Speisekarte Winter 2026/27 aus app/winterkarte (Daten + Fotos), eingesetzt an <!--WINTERKARTE-->
 const KARTE = mitKarte(schneide('<div class="subpage" id="page-speisekarte">', '<!-- ==================== HOCHZEIT PAGE'), 'de');
 const HOCHZEIT = schneide('<div class="subpage" id="page-hochzeit">', '<!-- FOOTER -->');

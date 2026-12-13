@@ -8,6 +8,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Einwilligung } from './Einwilligung';
 import { FILM_SKRIPT } from './film';
+import { ZEITWEICHE_STIL, ZEITWEICHE_SKRIPT } from './zeitweiche';
 
 const lato = Lato({
   weight: ['300', '400', '700', '900'],
@@ -48,6 +49,9 @@ export function Grundgeruest({ lang, children }) {
     <html lang={lang} className={lato.variable} suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/video/neo-hero-poster.webp" fetchPriority="high" />
+        {/* Zeitweichen (app/zeitweiche.js): blendet Abgelaufenes aus, bevor der Inhalt gezeichnet wird */}
+        <style dangerouslySetInnerHTML={{ __html: ZEITWEICHE_STIL }} />
+        <script dangerouslySetInnerHTML={{ __html: ZEITWEICHE_SKRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: lazyBilder }} />
         <script dangerouslySetInnerHTML={{ __html: allergenSchalter }} />
         {/* BLISS-Group-Film im Großmodus (app/film.js) */}

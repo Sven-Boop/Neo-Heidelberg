@@ -1,5 +1,10 @@
 import { menuHtmlEn } from '../../seitenTeile';
 import SiteScripts from '../../SiteScripts';
+import { zeitweiche } from '../../zeitweiche';
+
+// Stündlich neu erzeugen: zeitweise Teile (Menü- und Fußpunkt Silvester, Gans, Feiertage) verschwinden nach ihrem Tag
+// ohne neuen Deploy (app/zeitweiche.js); im Browser blendet das Skript im <head> sie zusätzlich aus.
+export const revalidate = 3600;
 
 // Englische Online-Karte — Ziel des QR-Codes auf der gedruckten Winterkarte (neo-heidelberg.de/menu).
 // Sven 29.10.2026: Gäste sollen die Online-Karte mit Fotos sehen und die Sprache umschalten können.
@@ -25,7 +30,7 @@ export const metadata = {
 export default function MenuEnglishPage() {
   return (
     <>
-      <div id="app-root" dangerouslySetInnerHTML={{ __html: menuHtmlEn }} />
+      <div id="app-root" dangerouslySetInnerHTML={{ __html: zeitweiche(menuHtmlEn) }} />
       <SiteScripts />
     </>
   );

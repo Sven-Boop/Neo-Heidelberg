@@ -9,6 +9,8 @@
 // Ohne Import aus seitenTeile.js (der Hinweis wird dort in die Startseite gesetzt, sonst Ring-Import);
 // die ganzen Seiten setzt app/seitenTeile.js zusammen (silvesterHtml, silvesterHtmlEn).
 
+import { zeitweise } from './zeitweiche';
+
 const BASIS = 'https://www.neo-heidelberg.de';
 // Wie alle Reservierungslinks der Seite in neuem Tab (target _blank); das Einwilligungs-Skript zählt den
 // Klick als Ereignis „reservierung“.
@@ -578,7 +580,8 @@ export function mitSilvesterTeaser(html, lang) {
 </section>`;
   // Die runden Störer im Startbild (07.–09.11.2026) sind seit 09.11.2026 durch den wegdrückbaren Störer
   // aus app/stoerer.js ersetzt (Sven: „wirklich Störer mit Text zum Wegdrücken“), der Link kommt von silvesterStoererHref.
-  return html.replace(marke, teaser);
+  // Verschwindet nach Silvester (Datum in app/zeitweiche.js, ANGEBOTE.silvester); die Seite /silvester bleibt
+  return html.replace(marke, zeitweise('silvester', teaser));
 }
 
 // Buchungslink für den Störer (app/stoerer.js), Kennung utm_medium=stoerer wie beim früheren runden Störer

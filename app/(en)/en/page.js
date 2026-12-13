@@ -7,15 +7,18 @@ import { mitKarte, mitSharingTeaser } from '../../winterkarte/render';
 import { mitSilvesterTeaser } from '../../silvester';
 import { stoererHtml, STOERER_SKRIPT } from '../../stoerer';
 import { mitFilm } from '../../film';
+import { mitFeiertagen, zeitweiche } from '../../zeitweiche';
 
 // Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt den Adventskalender bis 24.12., Silvester bis 31.12.2026
-// und verschwindet danach ohne neuen Deploy.
+// und verschwindet danach ohne neuen Deploy. Ebenso die zeitweisen Teile aus app/zeitweiche.js (Silvester-Hinweis,
+// Menü- und Fußpunkt New Year’s Eve, Feiertage) und die Sondertage in den strukturierten Daten.
 export const revalidate = 3600;
 
 // Fuß mit Häuser-Leiste über der Copyright-Zeile (app/haeuser.js), Winterkarte aus app/winterkarte
 // Silvester-Hinweis an <!--SILVESTER-TEASER--> (app/silvester.js, Entwurf 06.11.2026)
 // Link „Watch the film“ im BLISS-Abschnitt und im Fuß (app/film.js)
-const html = mitFilm(mitKarte(mitSilvesterTeaser(mitSharingTeaser(mitHaeuserLeiste(bodyHtml, 'en'), 'en'), 'en'), 'en'), 'en');
+// Zeile „Holidays“ im Kontaktteil an <!--FEIERTAGE--> (app/zeitweiche.js)
+const html = mitFeiertagen(mitFilm(mitKarte(mitSilvesterTeaser(mitSharingTeaser(mitHaeuserLeiste(bodyHtml, 'en'), 'en'), 'en'), 'en'), 'en'), 'en');
 
 export const metadata = {
   title: 'NEO Heidelberg · Dry-Aged Steaks, Sushi & Bar at Main Station',
@@ -46,10 +49,10 @@ export default function HomeEN() {
   return (
     <>
       <SetLang lang="en" />
-      {structuredDataEn.map((json, i) => (
+      {structuredDataEn().map((json, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
       ))}
-      <div id="app-root" dangerouslySetInnerHTML={{ __html: html }} />
+      <div id="app-root" dangerouslySetInnerHTML={{ __html: zeitweiche(html) }} />
       {stoerer && <div dangerouslySetInnerHTML={{ __html: stoerer }} />}
       {stoerer && <script dangerouslySetInnerHTML={{ __html: STOERER_SKRIPT }} />}
       <SiteScripts />

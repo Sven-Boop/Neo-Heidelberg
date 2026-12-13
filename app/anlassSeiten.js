@@ -10,6 +10,7 @@
 // (kv nwm:stand) und wird nur mit `node scripts/menues-holen.mjs` erneuert, nie von Hand.
 import { seitenHtml } from './seitenTeile';
 import MENUES from './menuvorschlaege.json';
+import { zeitweise } from './zeitweiche';
 
 const BASIS = 'https://www.neo-heidelberg.de';
 const TEL = '+49 (0) 6221 7239099';
@@ -348,19 +349,20 @@ function gaengeHtml(m) {
     .join('');
 }
 
+// Menüs mit Ablaufdatum (app/zeitweiche.js, z. B. gans) verschwinden nach ihrem Tag
 function menueVollHtml(m, offen) {
-  return `<details class="ev-menue" id="menue-${esc(m.id)}"${offen ? ' open' : ''}>
+  return zeitweise(m.id, `<details class="ev-menue" id="menue-${esc(m.id)}"${offen ? ' open' : ''}>
         <summary><span class="ev-menue-kopf"><h3 class="ev-menue-name">${esc(m.titel)}</h3>${m.zeilen.length ? `<span class="ev-menue-zeilen">${m.zeilen.map((z) => esc(komma(z))).join('<br>')}</span>` : ''}</span>${preisHtml(m)}</summary>
         <div class="ev-menue-inhalt">
           <ol class="ev-gaenge">${gaengeHtml(m)}</ol>
           ${m.option ? `<p class="ev-menue-option">${esc(komma(m.option))}</p>` : ''}
           ${menueAnfrageLink(m)}
         </div>
-      </details>`;
+      </details>`);
 }
 
 function menueKurzHtml(m) {
-  return `<li><a class="ev-menue-zeile" href="#anfrage" data-menue="${esc(menueWert(m))}" aria-label="Menü anfragen: ${esc(m.titel)}"><span class="ev-menue-kopf"><span class="ev-menue-name">${esc(m.titel)}</span>${m.zeilen.length ? `<span class="ev-menue-zeilen">${m.zeilen.map((z) => esc(komma(z))).join('<br>')}</span>` : ''}</span>${preisHtml(m)}</a></li>`;
+  return zeitweise(m.id, `<li><a class="ev-menue-zeile" href="#anfrage" data-menue="${esc(menueWert(m))}" aria-label="Menü anfragen: ${esc(m.titel)}"><span class="ev-menue-kopf"><span class="ev-menue-name">${esc(m.titel)}</span>${m.zeilen.length ? `<span class="ev-menue-zeilen">${m.zeilen.map((z) => esc(komma(z))).join('<br>')}</span>` : ''}</span>${preisHtml(m)}</a></li>`);
 }
 
 function menuesHtml(s) {
