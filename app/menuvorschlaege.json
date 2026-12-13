@@ -1,8 +1,8 @@
 {
  "hinweis": "Automatisch erzeugt von scripts/menues-holen.mjs aus nwm:stand – nicht von Hand ändern.",
  "stand": 65,
- "kvRev": 229,
- "kvGeaendert": "2026-10-20T16:54:12.256Z",
+ "kvRev": 236,
+ "kvGeaendert": "2026-11-25T16:11:02.322Z",
  "vorlageStand": 65,
  "menues": [
   {
@@ -684,12 +684,12 @@
  "weggelassen": [
   {
    "id": "silvester",
-   "titel": "Paris meets Havana",
+   "titel": "Paris meets San Sebastián",
    "grund": "Silvester: eigenes Event, noch nicht freigegeben"
   },
   {
    "id": "silvester-veg",
-   "titel": "Paris meets Havana · vegetarisch",
+   "titel": "Paris meets San Sebastián · vegetarisch",
    "grund": "Silvester: eigenes Event, noch nicht freigegeben"
   },
   {
