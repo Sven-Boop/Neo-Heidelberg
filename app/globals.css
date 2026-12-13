@@ -5590,3 +5590,6 @@ html.bliss-kino-offen, html.bliss-kino-offen body { overflow: hidden; }
 @media (max-width: 600px) {
   .legal-inner h1 { font-size: clamp(22px, 6.8vw, 42px); }
 }
+
+/* Gegenprüfung 13.12.2026: Am Desktop stand „Zurück zur Startseite“ in einer Zeile mit „Rechtliches“, der Strich klebte am Knopf */
+.legal-inner > .legal-back { display: table; }
