@@ -1,9 +1,9 @@
 {
  "hinweis": "Automatisch erzeugt von scripts/menues-holen.mjs aus nwm:stand – nicht von Hand ändern.",
- "stand": 66,
- "kvRev": 237,
- "kvGeaendert": "2026-12-14T14:11:26.846Z",
- "vorlageStand": 66,
+ "stand": 67,
+ "kvRev": 238,
+ "kvGeaendert": "2026-12-14T14:43:54.962Z",
+ "vorlageStand": 67,
  "menues": [
   {
    "id": "chalet",
@@ -27,7 +27,7 @@
      "art": "gang",
      "nr": "I",
      "name": "Kürbissuppe",
-     "beschreibung": "Hokkaido · gelber Curry · Kokosmilch · karamellisierte Kürbiskerne · steirisches Kürbiskernöl"
+     "beschreibung": "Hokkaido · gelber Curry · Kokosmilch · karamellisierte Kürbiskerne · steirisches Kürbiskernöl · vegan"
     },
     {
      "art": "gang",
