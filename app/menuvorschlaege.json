@@ -1,9 +1,9 @@
 {
  "hinweis": "Automatisch erzeugt von scripts/menues-holen.mjs aus nwm:stand – nicht von Hand ändern.",
- "stand": 65,
- "kvRev": 236,
- "kvGeaendert": "2026-11-25T16:11:02.322Z",
- "vorlageStand": 65,
+ "stand": 66,
+ "kvRev": 237,
+ "kvGeaendert": "2026-12-14T14:11:26.846Z",
+ "vorlageStand": 66,
  "menues": [
   {
    "id": "chalet",
@@ -27,7 +27,7 @@
      "art": "gang",
      "nr": "I",
      "name": "Kürbissuppe",
-     "beschreibung": "Hokkaido · gelber Curry · Kokosmilch · Tempura-Garnele · Kürbis-Mayo · karamellisierte Kürbiskerne · steirisches Kürbiskernöl"
+     "beschreibung": "Hokkaido · gelber Curry · Kokosmilch · karamellisierte Kürbiskerne · steirisches Kürbiskernöl"
     },
     {
      "art": "gang",
@@ -56,7 +56,7 @@
     },
     {
      "art": "notiz",
-     "text": "Vegetarisch: Kürbissuppe ohne Garnele oder Feldsalat ohne Speck · Trüffelravioli mit Salbeibutter und Wintertrüffel"
+     "text": "Vegetarisch: Feldsalat ohne Speck · Trüffelravioli mit Salbeibutter und Wintertrüffel"
     }
    ]
   },
