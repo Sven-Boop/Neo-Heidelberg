@@ -7,7 +7,7 @@
 // 2. Browser: ZEITWEICHE_SKRIPT läuft im <head> vor dem ersten Bild (app/Grundgeruest.js), setzt die abgelaufenen Schlüssel als
 //    data-zw-aus an <html>, und ZEITWEICHE_STIL blendet [data-zw="schluessel"] dann aus, falls die Seite noch aus der Stunde
 //    davor stammt. So steht nach Mitternacht nichts Abgelaufenes da und nichts blitzt auf.
-// Der Silvester-Störer (bis 24.12. mit Gutschein) hat eigene Daten in app/stoerer.js (Svens Entscheid, hier nicht angefasst).
+// Der Störer (Phasen Gutschein, Silvester, Dry Aged & Bone) hat eigene Daten in app/stoerer.js (PHASEN).
 
 // ===== Angebote mit Ablaufdatum =====
 export const ANGEBOTE = {

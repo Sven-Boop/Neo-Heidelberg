@@ -5172,7 +5172,7 @@ html.sv-gross-offen, html.sv-gross-offen body { overflow: hidden; }
 
 /* ===== Störer auf der Startseite (09.11.2026, app/stoerer.js) =====
    Mittiges Overlay über dem Startbild: dunkler Hintergrund mit leichtem Blur, Karte zweispaltig (links Champagner-Bild,
-   rechts Text auf #161b22). Seit 15.12.2026 ohne Adventskalender: Silvester-Karte, bis 24.12. mit Gutschein-Block darunter.
+   rechts Text auf #161b22). Seit 15.12.2026 Phasen (app/stoerer.js): Gutschein mit Silvester-Zeile, Silvester, Dry Aged & Bone.
    Handy: Karte 92 % breit, Bild oben als 16:9-Streifen, höchstens 88 % hoch (innen scrollbar).
    Erscheint mit .stoe-da (0,5 s einblenden und hochgleiten, einmal), schließt mit .stoe-geht. Ecken eckig wie die Seite. */
 html.stoe-offen, html.stoe-offen body { overflow: hidden; }
@@ -5201,16 +5201,47 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
 .stoe-knopf { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; font-size: 12px; font-weight: 900; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
 .stoe-knopf-hell { background: var(--accent); color: #161b22; border: 1px solid var(--accent); }
 .stoe-knopf-hell:hover, .stoe-knopf-hell:focus-visible { background: var(--accent-hi); border-color: #fff; outline: none; }
-.stoe-gs { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
-.stoe-gs-dach { margin: 0 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
-.stoe-gs-satz { margin: 0 0 14px; font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--fg-soft); }
-.stoe-knopf-gs { background: transparent; color: #F5F5F2; border: 1px solid var(--accent); text-align: center; line-height: 1.3; }
-.stoe-knopf-gs:hover, .stoe-knopf-gs:focus-visible { background: var(--accent); color: #161b22; border-color: var(--accent); outline: none; }
 .stoe-nw { white-space: nowrap; }
+/* Phasen-Karten seit 15.12.2026 abends (app/stoerer.js, Development/stoerer-ideen): ohne Vorzeile, Titel oben, Foto links.
+   Gutschein (bis 24.12., nur Deutsch): Bar-Foto, NEO-Blue-Knopf, darunter eine ruhige Silvester-Zeile auf leicht hellerem Grund
+   mit hellem Rahmenknopf (Akzent bleibt beim Gutschein-Knopf). Dry Aged & Bone (ab 01.01.2027): Karte #1C1C1C, Schrift weiß,
+   Knopf #AAC8DA mit Schrift #1C1C1C. */
+.stoe-karte-phase { grid-template-columns: 380px minmax(0, 1fr); }
+.stoe-karte-phase .stoe-medium { min-height: 440px; }
+.stoe-karte-phase .stoe-inhalt { align-self: center; padding: 48px 44px 40px; }
+.stoe-karte-phase .stoe-titel { margin: 0 40px 14px 0; font-size: 40px; line-height: 1.06; }
+.stoe-karte-phase .stoe-daten { margin: 0 0 10px; font-size: 19px; font-weight: 700; line-height: 1.4; color: #fff; }
+.stoe-karte-phase .stoe-text { margin-bottom: 26px; }
+.stoe-sv-zeile { margin: 26px 0 0; padding: 18px 20px 20px; background: rgba(255,255,255,.06); }
+.stoe-sv-titel { margin: 0 0 4px; font-size: 16px; font-weight: 900; line-height: 1.3; color: #F5F5F2; }
+.stoe-sv-daten { margin: 0 0 14px; font-size: 14px; font-weight: 300; line-height: 1.45; color: var(--fg-soft); }
+.stoe-sv-knopf { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 44px; padding: 0 20px; border: 1px solid rgba(255,255,255,.45); color: #F5F5F2; font-size: 11px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
+.stoe-sv-knopf:hover, .stoe-sv-knopf:focus-visible { background: #F5F5F2; color: #161b22; border-color: #F5F5F2; outline: none; }
+.stoe-karte-dry { background: #1C1C1C; color: #fff; }
+.stoe-karte-dry .stoe-medium { background: #2a2626; }
+.stoe-karte-dry .stoe-medium::after { background: linear-gradient(90deg, transparent 72%, rgba(28,28,28,.55)); }
+.stoe-karte-dry .stoe-titel { color: #fff; }
+.stoe-karte-dry .stoe-text { color: rgba(255,255,255,.74); }
+.stoe-karte-dry .stoe-zu { background: rgba(28,28,28,.7); }
+.stoe-knopf-neo { background: #AAC8DA; color: #1C1C1C; border: 1px solid #AAC8DA; }
+.stoe-knopf-neo:hover, .stoe-knopf-neo:focus-visible { background: #d5e6f0; border-color: #fff; outline: none; }
 @media (max-width: 899px) {
-  .stoe-gs { margin-top: 16px; padding-top: 14px; }
-  .stoe-gs-dach { margin-bottom: 4px; font-size: 10px; }
-  .stoe-gs-satz { margin-bottom: 12px; font-size: 13px; }
+  .stoe-karte-phase { grid-template-columns: 1fr; }
+  .stoe-karte-phase .stoe-medium { min-height: 0; }
+  .stoe-karte-phase .stoe-inhalt { padding: 22px 22px 22px; }
+  .stoe-karte-phase .stoe-titel { margin: 0 0 10px; font-size: clamp(26px, 7.6vw, 36px); }
+  .stoe-karte-phase .stoe-daten { font-size: 17px; margin-bottom: 8px; }
+  .stoe-karte-phase .stoe-text { margin-bottom: 18px; }
+  .stoe-karte-dry .stoe-medium::after { background: linear-gradient(180deg, transparent 70%, rgba(28,28,28,.6)); }
+  .stoe-sv-zeile { margin-top: 18px; padding: 14px 16px 16px; }
+  .stoe-sv-titel { font-size: 15px; }
+  .stoe-sv-daten { margin-bottom: 12px; font-size: 13px; }
+  .stoe-sv-knopf { display: flex; width: 100%; }
+}
+@media (max-width: 380px) {
+  .stoe-karte-phase .stoe-inhalt { padding: 18px 18px 18px; }
+  .stoe-karte-phase .stoe-daten { font-size: 16px; }
+  .stoe-sv-zeile { margin-top: 14px; }
 }
 .stoe-titel .sv-paris, .stoe-titel .sv-ss { font-style: normal; }
 /* Silvester-Karte: Schriftzug wie auf /silvester */

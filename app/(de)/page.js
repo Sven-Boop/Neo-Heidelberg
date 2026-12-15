@@ -4,7 +4,7 @@ import { structuredData } from '../structuredData';
 import { stoererHtml, STOERER_SKRIPT } from '../stoerer';
 import { zeitweiche } from '../zeitweiche';
 
-// Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt Silvester bis 31.12.2026, auf Deutsch bis 24.12. mit Gutschein
+// Stündlich neu erzeugen: der Störer (app/stoerer.js) wechselt seine Phasen von selbst (Gutschein, Silvester, ab 2027 Dry Aged & Bone)
 // und verschwindet danach ohne neuen Deploy. Ebenso die zeitweisen Teile aus app/zeitweiche.js (Silvester-Hinweis,
 // Menü- und Fußpunkt Silvester, Gans, Feiertage) und die Sondertage in den strukturierten Daten.
 export const revalidate = 3600;
@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 export default function Home() {
-  // Störer mittig über dem Startbild, nur auf der Startseite (app/stoerer.js); leer nach dem 31.12.2026
+  // Störer mittig über dem Startbild, nur auf der Startseite (app/stoerer.js); Phasen bis Ende 2027
   const stoerer = stoererHtml('de');
   return (
     <>
