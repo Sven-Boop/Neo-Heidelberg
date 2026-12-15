@@ -61,7 +61,7 @@ async function trifft(page, selector) {
   // Cookie-Hinweis (seit 17.10.2026): ablehnen, falls er unten steht (die Wahl gilt danach für den ganzen Lauf)
   const nein = page.locator('.einw .einw-knopf', { hasText: 'Ablehnen' });
   if ((await nein.count()) && (await nein.first().isVisible())) { await nein.first().click(); await page.waitForTimeout(400); log('Cookie-Hinweis abgelehnt'); }
-  // Störer (seit 09.11.2026, Adventskalender/Silvester): erscheint ca. 1 s nach der Cookie-Wahl mittig über der Seite.
+  // Störer (seit 09.11.2026, Silvester, bis 24.12. mit Gutschein): erscheint ca. 1 s nach der Cookie-Wahl mittig über der Seite.
   // Gäste schließen ihn per ×; der Lauf macht das auch und prüft dabei, dass das × wirklich schließt.
   // Gemerkt wird das 7 Tage im localStorage, gilt also für den Rest des Laufs (Hochzeit, EN).
   const stoe = page.locator('#neo-stoerer');

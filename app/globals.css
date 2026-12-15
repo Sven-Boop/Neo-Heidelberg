@@ -5171,8 +5171,9 @@ html:not(.js) .allergene-schalter { display: none; }
 html.sv-gross-offen, html.sv-gross-offen body { overflow: hidden; }
 
 /* ===== Störer auf der Startseite (09.11.2026, app/stoerer.js) =====
-   Mittiges Overlay über dem Startbild: dunkler Hintergrund mit leichtem Blur, Karte zweispaltig (links Kalender-Film,
-   rechts Text auf #161b22). Handy: Karte 92 % breit, Film oben als 16:9-Streifen, höchstens 85 % hoch (innen scrollbar).
+   Mittiges Overlay über dem Startbild: dunkler Hintergrund mit leichtem Blur, Karte zweispaltig (links Champagner-Bild,
+   rechts Text auf #161b22). Seit 15.12.2026 ohne Adventskalender: Silvester-Karte, bis 24.12. mit Gutschein-Block darunter.
+   Handy: Karte 92 % breit, Bild oben als 16:9-Streifen, höchstens 88 % hoch (innen scrollbar).
    Erscheint mit .stoe-da (0,5 s einblenden und hochgleiten, einmal), schließt mit .stoe-geht. Ecken eckig wie die Seite. */
 html.stoe-offen, html.stoe-offen body { overflow: hidden; }
 .stoe { --stoe-rot: #7B2331; --stoe-rot-hi: #942b3d; position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; opacity: 0; transition: opacity .5s ease; }
@@ -5183,22 +5184,12 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
 .stoe-karte { position: relative; display: grid; grid-template-columns: 400px 1fr; width: min(860px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; background: #161b22; color: var(--fg); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 120px rgba(0,0,0,.65), 0 0 0 1px rgba(0,0,0,.4); font-family: var(--sans); transform: translateY(28px) scale(.985); transition: transform .5s cubic-bezier(.2,.7,.2,1); outline: none; }
 .stoe.stoe-da .stoe-karte { transform: none; }
 .stoe.stoe-geht .stoe-karte { transform: translateY(16px) scale(.985); transition-duration: .3s; }
-.stoe-karte-advent { border-top: 3px solid var(--stoe-rot); }
 .stoe-medium { position: relative; min-height: 100%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #3a141c, #12090b 75%); }
-.stoe-video, .stoe-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.stoe-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .stoe-medium::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, rgba(22,27,34,.55)); pointer-events: none; }
 .stoe-inhalt { min-width: 0; padding: 40px 44px 32px; }
 .stoe-zu { position: absolute; top: 12px; right: 12px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(22,27,34,.7); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s; }
 .stoe-zu span { display: block; margin-top: -2px; }
-/* Ton-Knopf unten links auf dem Film (10.11.2026): stumm = durchgestrichener Lautsprecher + „Ton an“, mit Musik = Wellen + „Ton aus“ */
-.stoe-ton { position: absolute; left: 12px; bottom: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px; border: 1px solid rgba(255,255,255,.3); border-radius: 18px; background: rgba(22,27,34,.72); color: #fff; font: 700 11px/1 var(--font-lato), sans-serif; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
-.stoe-ton[hidden] { display: none; }
-.stoe-ton:hover, .stoe-ton:focus-visible { background: #fff; color: #161b22; border-color: #fff; outline: none; }
-.stoe-ton .stoe-ton-welle { display: none; }
-.stoe-ton.stoe-ton-an .stoe-ton-welle { display: block; }
-.stoe-ton.stoe-ton-an .stoe-ton-strich { display: none; }
-.stoe-ton-an { background: rgba(123,35,49,.85); border-color: rgba(255,255,255,.35); }
-@media (max-width: 899px) { .stoe-ton { left: 10px; bottom: 10px; height: 32px; font-size: 10px; } }
 .stoe-zu:hover, .stoe-zu:focus-visible { background: #fff; color: #161b22; border-color: #fff; transform: rotate(90deg); outline: none; }
 .stoe-kicker { margin: 0 48px 16px 0; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
 .stoe-kicker.sv-pk { --sv-sep: 1.3em; --sv-ls: .26em; }
@@ -5208,102 +5199,21 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
 .stoe-text { margin: 0 0 22px; font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--fg-soft); }
 .stoe-preis { margin: 0 0 24px; font-size: 14px; font-weight: 700; line-height: 1.5; color: #F5F5F2; }
 .stoe-knopf { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; font-size: 12px; font-weight: 900; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
-.stoe-knopf-rot { background: var(--stoe-rot); color: #F5F5F2; border: 1px solid var(--stoe-rot); box-shadow: 0 10px 28px rgba(123,35,49,.35); }
-.stoe-knopf-rot:hover, .stoe-knopf-rot:focus-visible { background: var(--stoe-rot-hi); border-color: #F5F5F2; outline: none; box-shadow: 0 14px 34px rgba(123,35,49,.5); }
 .stoe-knopf-hell { background: var(--accent); color: #161b22; border: 1px solid var(--accent); }
 .stoe-knopf-hell:hover, .stoe-knopf-hell:focus-visible { background: var(--accent-hi); border-color: #fff; outline: none; }
-/* Gutschein-Block unter dem Kalender-Knopf (Sven 10.11.2026 abends: „gutscheine sind nicht beim störer dabei … perfekte geschenk“):
-   Dachzeile, ein Satz, zweiter Knopf in derselben Größe, umrandet in NEO-Blau, damit der Kalender die Hauptsache bleibt */
 .stoe-gs { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
 .stoe-gs-dach { margin: 0 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
 .stoe-gs-satz { margin: 0 0 14px; font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--fg-soft); }
 .stoe-knopf-gs { background: transparent; color: #F5F5F2; border: 1px solid var(--accent); text-align: center; line-height: 1.3; }
 .stoe-knopf-gs:hover, .stoe-knopf-gs:focus-visible { background: var(--accent); color: #161b22; border-color: var(--accent); outline: none; }
 .stoe-nw { white-space: nowrap; }
-/* Handy: Kauf-Teil mit Gutschein direkt nach dem Text, „Das steckt drin“ darunter, damit beide Knöpfe ohne Scrollen sichtbar sind */
 @media (max-width: 899px) {
   .stoe-gs { margin-top: 16px; padding-top: 14px; }
   .stoe-gs-dach { margin-bottom: 4px; font-size: 10px; }
   .stoe-gs-satz { margin-bottom: 12px; font-size: 13px; }
-  .stoe-karte-advent .stoe-kauf { order: 1; }
-  .stoe-karte-advent .stoe-drin { order: 2; padding-bottom: 8px; }
-  .stoe-karte-advent .stoe-alle-liste { order: 3; }
-  .stoe-karte-advent .stoe-sv { order: 4; }
 }
 .stoe-titel .sv-paris, .stoe-titel .sv-ss { font-style: normal; }
-/* Silvester-Streifen unter dem Adventskalender (10.11.2026, Sven: „darunter aber Silvester schlecht, muss besser“):
-   gleiche Spalten wie oben, links Champagner, rechts der Schriftzug PARIS meets SAN SEBASTIÁN wie auf /silvester,
-   Preis und ein eigener Knopf in Paris-Blau (umrandet, damit „Jetzt sichern“ der Hauptknopf bleibt). */
-/* Das steckt drin (10.11.2026, Sven: „beim Kalender muss man sehen, was alles dabei ist, muss präsenter werden“):
-   fünf Höhepunkte wie auf einer Karte (Titel links, Wert rechts), „Alle 24 Erlebnisse ansehen“ klappt die ganze Liste
-   nach Häusern über die volle Breite auf (Desktop drei Spalten). */
-/* Aufbau der Kalender-Karte: Bild links über alle Zeilen, rechts Kopf, „Das steckt drin“, Kauf; ab 1000 px drei Spalten */
-.stoe-karte-advent .stoe-medium { grid-column: 1; grid-row: 1 / 4; }
-.stoe-kopf, .stoe-drin, .stoe-kauf { grid-column: 2; min-width: 0; }
-.stoe-kopf { padding: 40px 44px 0; }
-.stoe-kopf .stoe-text { margin-bottom: 22px; }
-.stoe-drin { padding: 0 44px; }
-.stoe-kauf { padding: 22px 44px 32px; }
-.stoe-kauf .stoe-preis { margin-bottom: 18px; }
-.stoe-alle-liste, .stoe-sv { grid-column: 1 / -1; }
-.stoe-drin-liste .stoe-nur-breit { display: none; }
-@media (min-width: 1000px) {
-  .stoe-karte-advent { grid-template-columns: 320px minmax(0, 1fr) 390px; width: min(1140px, 100%); }
-  .stoe-karte-advent .stoe-medium { grid-row: 1 / 3; }
-  .stoe-kopf { grid-row: 1; }
-  .stoe-drin .stoe-drin-kopf { margin-right: 48px; }
-  .stoe-drin-liste .stoe-nur-breit { display: flex; }
-  .stoe-kopf .stoe-text { margin-bottom: 0; }
-  .stoe-kauf { grid-row: 2; align-self: end; }
-  .stoe-drin { grid-column: 3; grid-row: 1 / 3; padding: 40px 40px 26px 32px; border-left: 1px solid rgba(255,255,255,.08); margin-top: 40px; margin-bottom: 32px; padding-top: 0; padding-bottom: 0; }
-  .stoe-karte-advent .stoe-sv { grid-template-columns: 320px 1fr; }
-  .stoe-karte-advent .stoe-sv-inhalt { display: grid; grid-template-columns: minmax(0, 1fr) 280px; column-gap: 40px; align-items: center; padding: 30px 44px; }
-  .stoe-karte-advent .stoe-sv-kicker, .stoe-karte-advent .stoe-sv-titel, .stoe-karte-advent .stoe-sv-info { grid-column: 1; }
-  .stoe-karte-advent .stoe-sv-info { margin-bottom: 0; }
-  .stoe-karte-advent .stoe-knopf-sv { grid-column: 2; grid-row: 1 / 4; align-self: center; }
-}
-@media (min-width: 1000px) and (max-width: 1179px) {
-  .stoe-karte-advent { grid-template-columns: 250px minmax(0, 1fr) 330px; }
-  .stoe-karte-advent .stoe-sv { grid-template-columns: 250px 1fr; }
-  .stoe-karte-advent .stoe-titel { font-size: 38px; }
-  .stoe-kopf { padding: 36px 32px 0; }
-  .stoe-kauf { padding: 22px 32px 30px; }
-  .stoe-drin { padding-right: 32px; padding-left: 28px; }
-  .stoe-drin-t, .stoe-drin-w { font-size: 13px; }
-  .stoe-karte-advent .stoe-sv-inhalt { grid-template-columns: minmax(0, 1fr) 220px; column-gap: 28px; padding: 26px 32px; }
-}
-.stoe-drin-kopf { margin: 0 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
-.stoe-drin-liste, .stoe-haus ul { list-style: none; margin: 0; padding: 0; }
-.stoe-drin-liste li, .stoe-haus li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
-.stoe-drin-t { min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.35; color: #F5F5F2; }
-.stoe-drin-w { flex: none; font-size: 14px; font-weight: 900; line-height: 1.35; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.stoe-alle { display: inline-flex; align-items: center; gap: .8em; min-height: 44px; margin: 2px 0 -6px; padding: 0; background: none; border: 0; color: var(--accent); font-family: inherit; font-size: 11px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
-.stoe-alle:hover .stoe-alle-text, .stoe-alle:focus-visible .stoe-alle-text { color: var(--accent-hi); text-decoration: underline; text-underline-offset: 4px; }
-.stoe-alle:focus-visible { outline: none; }
-.stoe-alle-pfeil { width: 7px; height: 7px; margin-top: -4px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .25s, margin .25s; }
-.stoe-alle[aria-expanded="true"] .stoe-alle-pfeil { margin-top: 4px; transform: rotate(-135deg); }
-.stoe-alle-liste { grid-column: 1 / -1; padding: 28px 40px 30px; border-top: 1px solid rgba(255,255,255,.1); columns: 3; column-gap: 36px; }
-.stoe-alle-liste[hidden] { display: none; }
-.stoe-haus { break-inside: avoid; margin-bottom: 20px; }
-.stoe-haus-name { margin: 0 0 2px; font-size: 10px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; color: var(--fg-soft); }
-.stoe-haus li { padding: 5px 0; gap: 12px; }
-.stoe-haus .stoe-drin-t, .stoe-haus .stoe-drin-w { font-size: 13px; }
-.stoe-t24 { margin-left: .4em; font-style: normal; font-size: 9px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-.stoe-summe { column-span: all; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px; font-weight: 900; color: #F5F5F2; }
-/* Schwarzer Balken zwischen Kalender und Silvester, Hintergrund wie oben (Sven 10.11.2026: „damit es ruhiger aussieht“) */
-.stoe-sv { grid-column: 1 / -1; display: grid; grid-template-columns: 400px 1fr; background: #161b22; border-top: 14px solid #000; }
-.stoe-sv-medium { position: relative; min-height: 100%; overflow: hidden; background: #1d242d; }
-.stoe-sv-medium::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, rgba(22,27,34,.55)); pointer-events: none; }
-.stoe-sv-inhalt { min-width: 0; padding: 26px 44px 30px; }
-.stoe-sv-kicker { margin: 0 48px 12px 0; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--fg-soft); --sv-sep: 1.3em; --sv-ls: .26em; }
-.stoe-sv-titel { margin: 0 0 12px; font-size: 25px; line-height: 1.1; color: #F5F5F2; }
-.stoe-sv-titel .sv-meets { font-size: .52em; }
-.stoe-sv-z { white-space: nowrap; }
-.stoe-sv-info { margin: 0 0 20px; font-size: 14px; font-weight: 700; line-height: 1.5; color: #F5F5F2; }
-.stoe-knopf-sv { gap: 1em; height: 48px; background: transparent; color: var(--sv-paris); border: 1px solid var(--sv-paris); }
-.stoe-knopf-sv span { font-size: 15px; letter-spacing: 0; }
-.stoe-knopf-sv:hover, .stoe-knopf-sv:focus-visible { background: var(--sv-paris); color: #161b22; outline: none; }
-/* Silvester-Karte allein (25.–31.12.): Schriftzug wie auf /silvester */
+/* Silvester-Karte: Schriftzug wie auf /silvester */
 .stoe-titel-sv { font-size: 36px; line-height: 1.08; }
 .stoe-titel-sv .sv-meets { font-size: .45em; }
 @media (max-width: 899px) {
@@ -5318,26 +5228,7 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
   .stoe-text { margin-bottom: 10px; font-size: 14px; line-height: 1.5; }
   .stoe-preis { margin-bottom: 18px; font-size: 13px; }
   .stoe-knopf { height: 50px; }
-  .stoe-sv { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 16px; padding: 18px 22px 22px; border-top-width: 10px; }
-  .stoe-sv-inhalt { display: contents; }
-  .stoe-sv-medium { grid-column: 1; grid-row: 1 / 4; align-self: start; min-height: 0; aspect-ratio: 1; }
-  .stoe-sv-medium::after { display: none; }
-  .stoe-sv-kicker, .stoe-sv-titel, .stoe-sv-info { grid-column: 2; }
-  .stoe-sv-kicker { margin: 2px 0 8px; font-size: 10px; }
-  .stoe-sv-titel { margin-bottom: 8px; font-size: 19px; }
-  .stoe-sv-z { display: block; }
-  .stoe-sv-info { align-self: start; margin: 0; font-size: 13px; }
-  .stoe-knopf-sv { grid-column: 1 / -1; margin-top: 16px; height: 48px; }
   .stoe-titel-sv { font-size: clamp(23px, 7vw, 34px); }
-  .stoe-karte-advent .stoe-medium, .stoe-kopf, .stoe-drin, .stoe-kauf { grid-column: 1; grid-row: auto; }
-  .stoe-kopf { padding: 20px 22px 0; }
-  .stoe-kopf .stoe-text { margin-bottom: 16px; }
-  .stoe-drin { padding: 0 22px; }
-  .stoe-kauf { padding: 16px 22px 22px; }
-  .stoe-drin-liste li { padding: 6px 0; gap: 12px; }
-  .stoe-drin-t, .stoe-drin-w { font-size: 13px; }
-  .stoe-alle-liste { columns: 1; padding: 20px 22px 22px; }
-  .stoe-haus { margin-bottom: 16px; }
 }
 @media (max-width: 380px) {
   .stoe-inhalt { padding: 16px 18px 18px; }
@@ -5345,85 +5236,11 @@ html.stoe-offen, html.stoe-offen body { overflow: hidden; }
   .stoe-text { font-size: 13px; margin-bottom: 8px; }
   .stoe-preis { margin-bottom: 14px; }
   .stoe-knopf { height: 46px; }
-  .stoe-sv { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; padding: 16px 18px 18px; }
-  .stoe-sv-titel { font-size: 17px; }
-  .stoe-knopf-sv { height: 46px; margin-top: 14px; }
 }
-/* Kurze Handys (iPhone SE u. ä.): Film flacher, Silvester ohne Bild und einzeilig, damit fast alles ohne Scrollen passt */
 @media (max-width: 899px) and (max-height: 760px) {
   .stoe-medium { aspect-ratio: 21 / 9; }
-  .stoe-sv { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
-  .stoe-sv-medium { display: none; }
-  .stoe-sv-kicker, .stoe-sv-titel, .stoe-sv-info { grid-column: 1; }
-  .stoe-sv-z { display: inline; }
-  .stoe-sv-titel { font-size: 18px; margin-bottom: 6px; }
-  .stoe-knopf-sv { margin-top: 12px; }
-  .stoe-kopf .stoe-text { display: none; }
-  .stoe-kopf .stoe-titel { margin-bottom: 14px; }
-  .stoe-drin-liste li:nth-child(n+4) { display: none; }
-}
-/* Black Week (29.11.–06.12.2026, app/stoerer.js): schwarzer Streifen oben über die ganze Karte wie der Balken vor Silvester,
-   links Titel und Datum in der Breite des Films, rechts drei Zeilen (Haus als Etikett, dann Text), ohne Akzentfarbe.
-   Die übrigen Teile rücken eine Zeile nach unten (.stoe-mit-bw); Handy: Streifen oben, darunter alles wie bisher. */
-.stoe-bw { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 400px minmax(0, 1fr); background: #000; border-bottom: 1px solid rgba(255,255,255,.1); }
-.stoe-bw[hidden] { display: none; }
-.stoe-bw-kopf { padding: 26px 32px 24px 44px; }
-.stoe-bw-titel { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; color: #F5F5F2; white-space: nowrap; }
-.stoe-bw-datum { margin: 6px 0 0; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--fg-soft); }
-/* Endspurt Black Week (03.12.2026, Sven „ja“): „Nur noch bis 6.12.“ statt „29.11. bis 6.12.“, kräftig in Textfarbe, keine neue Akzentfarbe */
-.stoe-bw-datum { font-weight: 700; color: #F5F5F2; }
-.stoe-bw-liste { list-style: none; margin: 0; padding: 24px 72px 22px 44px; }
-.stoe-bw-liste li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); column-gap: 16px; padding: 3px 0; font-size: 14px; line-height: 1.45; }
-.stoe-bw-haus { font-weight: 900; color: #F5F5F2; white-space: nowrap; }
-.stoe-bw-text { min-width: 0; font-weight: 300; color: var(--fg-soft); }
-.stoe-bw-text a { color: #F5F5F2; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .25s; }
-.stoe-bw-text a:hover, .stoe-bw-text a:focus-visible { color: #fff; text-decoration-thickness: 2px; outline: none; }
-.stoe-mit-bw.stoe-karte-advent .stoe-medium { grid-row: 2 / 5; }
-@media (min-width: 1000px) {
-  .stoe-bw { grid-template-columns: 320px minmax(0, 1fr); }
-  .stoe-mit-bw.stoe-karte-advent .stoe-medium { grid-row: 2 / 4; }
-  .stoe-mit-bw .stoe-kopf { grid-row: 2; }
-  .stoe-mit-bw .stoe-kauf { grid-row: 3; }
-  .stoe-mit-bw .stoe-drin { grid-row: 2 / 4; }
-}
-@media (min-width: 1000px) and (max-width: 1179px) {
-  .stoe-bw { grid-template-columns: 250px minmax(0, 1fr); }
-  .stoe-bw-kopf { padding-left: 32px; padding-right: 24px; }
-  .stoe-bw-liste { padding-left: 32px; }
-}
-@media (max-width: 899px) {
-  .stoe-bw, .stoe-mit-bw.stoe-karte-advent .stoe-medium { grid-row: auto; }
-  .stoe-bw { grid-column: 1; grid-template-columns: minmax(0, 1fr); }
-  .stoe-bw-kopf { padding: 18px 64px 0 22px; }
-  .stoe-bw-titel { font-size: 24px; }
-  .stoe-bw-datum { margin-top: 4px; font-size: 13px; }
-  .stoe-bw-liste { padding: 10px 22px 16px; }
-  .stoe-bw-liste li { display: block; padding: 5px 0; font-size: 13px; }
-  .stoe-bw-haus { display: block; font-size: 11px; letter-spacing: .04em; }
 }
 @media (prefers-reduced-motion: reduce) { .stoe, .stoe.stoe-geht, .stoe-karte, .stoe.stoe-geht .stoe-karte, .stoe-zu { transition: none; } .stoe-karte { transform: none; } }
-/* Silvester immer im Blick (03.12.2026, Sven: „silvester muß voll werden“): Die Kalender-Karte scrollt als Block, der Kalender
-   steht im eigenen Raster (.stoe-raster, gleiche Spalten wie vorher), der Silvester-Streifen folgt direkt in der Karte und klebt
-   unten im Fenster, solange der Kalender nicht ganz hineinpasst. Am Handy als schmale Leiste: Schriftzug, Preis, Knopf daneben. */
-.stoe-karte-advent { display: block; }
-.stoe-raster { display: grid; grid-template-columns: 400px 1fr; }
-.stoe-karte-advent .stoe-sv { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -14px 30px rgba(0,0,0,.5); }
-@media (min-width: 1000px) { .stoe-raster { grid-template-columns: 320px minmax(0, 1fr) 390px; } }
-@media (min-width: 1000px) and (max-width: 1179px) { .stoe-raster { grid-template-columns: 250px minmax(0, 1fr) 330px; } }
-@media (max-width: 899px) {
-  .stoe-raster { grid-template-columns: 1fr; }
-  .stoe-karte-advent .stoe-sv { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 14px; align-items: center; padding: 12px 14px 13px 20px; border-top: 1px solid rgba(255,255,255,.16); }
-  .stoe-karte-advent .stoe-sv-medium { display: none; }
-  .stoe-karte-advent .stoe-sv-kicker, .stoe-karte-advent .stoe-sv-titel, .stoe-karte-advent .stoe-sv-info { grid-column: 1; }
-  .stoe-karte-advent .stoe-sv-kicker { margin: 0 0 5px; font-size: 9px; }
-  .stoe-karte-advent .stoe-sv-titel { margin: 0 0 4px; font-size: 17px; line-height: 1.08; }
-  .stoe-karte-advent .stoe-sv-z { display: block; }
-  .stoe-karte-advent .stoe-sv-info { margin: 0; font-size: 12px; }
-  .stoe-karte-advent .stoe-sv-info .sv-tl:not(.sv-mit) { display: none; }
-  .stoe-karte-advent .stoe-sv-info .sv-mit { margin-left: 0; }
-  .stoe-karte-advent .stoe-sv-info .sv-mit .sv-sep { display: none; }
-  .stoe-karte-advent .stoe-knopf-sv { grid-column: 2; grid-row: 1 / 4; width: auto; height: 46px; margin: 0; padding: 0 14px; font-size: 11px; letter-spacing: .14em; gap: .7em; background: var(--sv-paris); color: #161b22; }
-}
 
 /* Silvester: Weinbegleitung (10.11.2026), Karte links wie die Menükarten, Text rechts (Handy: darunter) */
 .sv-wein-text { min-width: 0; padding-top: 4px; }

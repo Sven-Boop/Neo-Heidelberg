@@ -9,7 +9,7 @@ import { stoererHtml, STOERER_SKRIPT } from '../../stoerer';
 import { mitFilm } from '../../film';
 import { mitFeiertagen, zeitweiche } from '../../zeitweiche';
 
-// Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt den Adventskalender bis 24.12., Silvester bis 31.12.2026
+// Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt Silvester bis 31.12.2026, auf Deutsch bis 24.12. mit Gutschein
 // und verschwindet danach ohne neuen Deploy. Ebenso die zeitweisen Teile aus app/zeitweiche.js (Silvester-Hinweis,
 // Menü- und Fußpunkt New Year’s Eve, Feiertage) und die Sondertage in den strukturierten Daten.
 export const revalidate = 3600;

@@ -4,7 +4,7 @@ import { structuredData } from '../structuredData';
 import { stoererHtml, STOERER_SKRIPT } from '../stoerer';
 import { zeitweiche } from '../zeitweiche';
 
-// Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt den Adventskalender bis 24.12., Silvester bis 31.12.2026
+// Stündlich neu erzeugen: der Störer (app/stoerer.js) zeigt Silvester bis 31.12.2026, auf Deutsch bis 24.12. mit Gutschein
 // und verschwindet danach ohne neuen Deploy. Ebenso die zeitweisen Teile aus app/zeitweiche.js (Silvester-Hinweis,
 // Menü- und Fußpunkt Silvester, Gans, Feiertage) und die Sondertage in den strukturierten Daten.
 export const revalidate = 3600;
