@@ -27,7 +27,7 @@ export default function GewinnspielPage() {
 
         <h2>Zeitraum</h2>
         <p>
-          Der Gewinnspiel-Beitrag erscheint am 12.12.2026. Teilnahme bis Donnerstag, 17.12.2026, um
+          Der Gewinnspiel-Beitrag ist am 13.12.2026 erschienen. Teilnahme bis Donnerstag, 17.12.2026, um
           23:59 Uhr, Auslosung am Freitag, 18.12.2026. Kommentare, die nach dem Teilnahmeschluss eingehen, nehmen nicht teil.
         </p>
 
