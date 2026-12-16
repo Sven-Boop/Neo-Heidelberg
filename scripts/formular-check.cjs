@@ -28,6 +28,20 @@ async function alarm(betreff, text) {
   } catch (e) { console.log('Alarm-Mail fehlgeschlagen:', e.message); }
 }
 
+// Störer (seit 09.11.2026, nur / und /en): erscheint ca. 1 s nach der Cookie-Wahl mittig über der Seite.
+// Gäste schließen ihn per ×; der Lauf macht das auch und prüft dabei, dass das × wirklich schließt.
+// Seit 15.12.2026 gilt das Wegdrücken je Phase (app/stoerer.js, PHASEN): Deutsch bis 24.12. Gutschein, Englisch Silvester.
+// Darum auf jeder Startseite einzeln schließen, sonst liegt der Störer auf /en über dem Formular.
+async function stoererZu(page, wo) {
+  const stoe = page.locator('#neo-stoerer');
+  if (!(await stoe.count())) return;
+  await stoe.waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+  if (!(await stoe.isVisible())) return;
+  await page.click('#neo-stoerer .stoe-zu');
+  await page.waitForTimeout(700);
+  pruefe(!(await stoe.isVisible()), `${wo}Störer lässt sich per × schließen`);
+}
+
 // Liegt an der Stelle des Elements wirklich das Element (oder eine unsichtbare Schicht darüber)?
 async function trifft(page, selector) {
   const loc = page.locator(selector).first();
@@ -61,18 +75,7 @@ async function trifft(page, selector) {
   // Cookie-Hinweis (seit 17.10.2026): ablehnen, falls er unten steht (die Wahl gilt danach für den ganzen Lauf)
   const nein = page.locator('.einw .einw-knopf', { hasText: 'Ablehnen' });
   if ((await nein.count()) && (await nein.first().isVisible())) { await nein.first().click(); await page.waitForTimeout(400); log('Cookie-Hinweis abgelehnt'); }
-  // Störer (seit 09.11.2026, Silvester, bis 24.12. mit Gutschein): erscheint ca. 1 s nach der Cookie-Wahl mittig über der Seite.
-  // Gäste schließen ihn per ×; der Lauf macht das auch und prüft dabei, dass das × wirklich schließt.
-  // Gemerkt wird das 7 Tage im localStorage, gilt also für den Rest des Laufs (Hochzeit, EN).
-  const stoe = page.locator('#neo-stoerer');
-  if (await stoe.count()) {
-    await stoe.waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
-    if (await stoe.isVisible()) {
-      await page.click('#neo-stoerer .stoe-zu');
-      await page.waitForTimeout(700);
-      pruefe(!(await stoe.isVisible()), 'Störer lässt sich per × schließen');
-    }
-  }
+  await stoererZu(page, '');
   const F = '#anfrage-form';
   const formDa = (await page.locator(F).count()) === 1;
   pruefe(formDa, 'Anfrageformular auf der Startseite vorhanden');
@@ -109,7 +112,11 @@ async function trifft(page, selector) {
   const en = await page.goto(BASIS + '/en', { waitUntil: 'load', timeout: 60000 }).catch(() => null);
   pruefe(en && en.ok(), `/en lädt (HTTP ${en && en.status()})`);
   await page.waitForTimeout(2500);
-  if (en && en.ok()) pruefe(await trifft(page, '#anfrage-form [name=name]'), '/en: Formularfeld klickbar');
+  if (en && en.ok()) {
+    // eigene Störer-Phase (Silvester), das Wegdrücken auf / gilt hier nicht
+    await stoererZu(page, '/en: ');
+    pruefe(await trifft(page, '#anfrage-form [name=name]'), '/en: Formularfeld klickbar');
+  }
   pruefe(jsFehler.length === 0, `Keine JS-Fehler (${jsFehler.length}${jsFehler.length ? ': ' + jsFehler.slice(0, 3).join(' | ') : ''})`);
 
   // 5) Mobil: Reservieren-Knopf in der Kopfzeile sichtbar
