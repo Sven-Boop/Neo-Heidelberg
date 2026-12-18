@@ -159,6 +159,8 @@ async function trifft(page, selector) {
   pruefe(bj.ok === false && /Abholzeit|Gericht/.test(bj.fehler || ''), `Sushi-Bestell-API prüft bei Gastronaut (${bj.fehler || (bestell && bestell.status())})`);
   const gk = await fetch('https://api.gastronaut.ai/v03/takeAway/neo-heidelberg').then((r) => r.json()).catch(() => null);
   const schief = ((gk && gk.meals) || []).filter((m) => m.active !== false && m.showOnTakeAway !== false && m.takeAwayPrice != null && Number(m.price) !== Number(m.takeAwayPrice));
+  const tor = await fetch(`${BASIS}/api/sushi/melden`, { method: 'POST' }).catch(() => null);
+  pruefe(tor && tor.status === 401, `Sushi-Mail-Tor für den Bestell-Wächter da und gesperrt (HTTP ${tor && tor.status})`);
   pruefe(!!gk && schief.length === 0, `Gastronaut: Kassenpreis = Shoppreis (${gk ? schief.map((m) => m.translations?.de?.title).join(', ') || 'alle gleich' : 'API nicht erreichbar'})`);
 
   await browser.close();

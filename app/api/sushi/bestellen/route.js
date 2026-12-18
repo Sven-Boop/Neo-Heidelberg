@@ -11,6 +11,7 @@ export const dynamic = 'force-dynamic';
 import { holeKarteFrisch, bestellbar, zahlungAnlegen } from '../../../sushi/gastronaut';
 import { abholTage } from '../../../sushi/zeiten';
 import { SCHLIESSTAGE } from '../../../zeitweiche';
+import { sushiMail } from '../../../sushi/mail';
 
 const fehler = (text, status = 400) => Response.json({ ok: false, fehler: text }, { status });
 const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -64,6 +65,13 @@ export async function POST(req) {
     return Response.json({ ok: true, url, id });
   } catch (e) {
     console.error('Sushi-Bestellung fehlgeschlagen', e);
+    // Gast wollte bestellen, Gastronaut hat die Zahlung nicht angelegt: Team sofort per Mail, damit jemand zurückruft
+    const zeilen = warenkorb.map((w) => `${w.anzahl} × ${gerichte.get(w.id)?.name || w.id}`).join('\n');
+    await sushiMail({
+      betreff: `ALARM Sushi to go: Bestellung von ${name} kam nicht durch`,
+      text: `Ein Gast wollte über neo-heidelberg.de/sushi bestellen, Gastronaut hat die Zahlung aber nicht angelegt.\nBitte zurückrufen und die Bestellung telefonisch aufnehmen.\n\nName: ${name}\nTelefon: ${telefon}\nE-Mail: ${email}\nAbholung: ${datum} ${zeit} Uhr\n\n${zeilen}\n${anmerkung ? '\nAnmerkung: ' + anmerkung + '\n' : ''}\nFehler: ${String(e?.message || e).slice(0, 300)}`,
+      antwortAn: email,
+    }).catch((m) => console.error('Alarm-Mail fehlgeschlagen', m));
     return fehler('Die Zahlung konnte nicht gestartet werden. Bitte noch einmal versuchen oder anrufen: 06221 7239099.', 502);
   }
 }

@@ -3,6 +3,8 @@
 // der Website (app/zeitweiche.js SONDERTAGE mit zu: true, z. B. geschlossene Gesellschaft).
 
 const TAKT = 15; // Minuten zwischen zwei Abholzeiten
+export const BESTELLSCHLUSS = '17:00'; // für heute nur bis 17 Uhr bestellen (Sven 18.12.2026), danach ab morgen
+export const VORLAUF = 60; // mindestens eine Stunde zwischen Bestellung und Abholung
 const WOCHENTAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 const minuten = (hhmm) => {
@@ -41,12 +43,13 @@ export function abholTage({ schichten, schliesstage = [], warteMin = 30, jetzt =
   for (let i = 0; i < tage; i++) {
     const datum = plusTage(heute, i);
     if (schliesstage.includes(datum)) continue;
+    if (i === 0 && jetztMin >= minuten(BESTELLSCHLUSS)) continue;
     const wtag = new Date(datum + 'T12:00:00Z').getUTCDay();
     const zeiten = new Set();
     for (const s of schichten || []) {
       if (!s.tage.includes(wtag)) continue;
       let ab = minuten(s.von) + TAKT;
-      if (i === 0) ab = Math.max(ab, Math.ceil((jetztMin + warteMin) / TAKT) * TAKT);
+      if (i === 0) ab = Math.max(ab, Math.ceil((jetztMin + Math.max(VORLAUF, warteMin)) / TAKT) * TAKT);
       for (let m = ab; m <= minuten(s.bis); m += TAKT) zeiten.add(hhmm(m));
     }
     if (zeiten.size) liste.push({ datum, label: tagLabel(datum, heute), zeiten: [...zeiten].sort() });

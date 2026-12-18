@@ -7,6 +7,8 @@ import s from './sushi.module.css';
 const euro = (v) => v.toFixed(2).replace('.', ',') + ' €';
 const SPEICHER = 'neo-sushi-korb';
 const ZAHLARTEN = 'Kreditkarte, Apple Pay, Google Pay, PayPal';
+// Gerichte, die im Restaurant auf Etagere oder Platte kommen: zum Mitnehmen in To-go-Boxen
+const toGo = (g) => (/tower|etagere/i.test(g?.name || '') ? 'Zum Mitnehmen in To-go-Boxen angerichtet, ohne Etagere' : null);
 
 // Gerichte mit demselben Foto direkt hintereinander (etwa Edamame in drei Sorten) werden eine Karte mit Sorten
 function eintraege(r) {
@@ -251,6 +253,7 @@ export default function SushiShop({ karte, schliesstage }) {
           <h3><button type="button" onClick={() => zeigDetail(g.id)}>{g.name}</button></h3>
           {g.veggie && <span className={s.markeText}>{g.vegan ? 'vegan' : 'vegetarisch'}</span>}
           {g.beschr && <p className={s.beschr}>{g.beschr}</p>}
+          {toGo(g) && <p className={s.toGo}>{toGo(g)}</p>}
           <div className={s.karteFuss}>
             <span className={s.preis}>{euro(g.preis)}{g.proPerson && <small className={s.proPerson}>pro Person</small>}</span>
             {menge(g.id, korb[g.id] || 0)}
@@ -290,7 +293,7 @@ export default function SushiShop({ karte, schliesstage }) {
         <Image src="/menu/sushi2go.webp" alt="T N T Roll mit Jalapeño auf schwarzem Teller" fill priority sizes="100vw" className={s.buehneBild} />
         <div className={s.buehneText}>
           <h1>Sushi<br />to go</h1>
-          <p>Die Rolls aus dem NEO, frisch gerollt zum Mitnehmen. Online bestellen und bezahlen, am Tresen abholen.</p>
+          <p>Die Rolls aus dem NEO, frisch gerollt und in To-go-Verpackung angerichtet. Online bestellen und bezahlen, am Tresen abholen.</p>
           {abholwahl(false)}
         </div>
       </section>
@@ -345,7 +348,7 @@ export default function SushiShop({ karte, schliesstage }) {
               </section>
             );
           })}
-          <p className={s.hinweis}>Alle Preise zum Mitnehmen inklusive Mehrwertsteuer. Fragen zu Allergenen beantwortet dir das Team unter <a href="tel:+4962217239099">06221 7239099</a>.</p>
+          <p className={s.hinweis}>Alles wird frisch in To-go-Verpackung angerichtet. Für den gleichen Tag nimmt die Küche Bestellungen bis 17 Uhr an, mit mindestens einer Stunde Vorlauf. Alle Preise zum Mitnehmen inklusive Mehrwertsteuer. Fragen zu Allergenen beantwortet dir das Team unter <a href="tel:+4962217239099">06221 7239099</a>.</p>
         </main>
 
         <aside className={s.korb} id="warenkorb" aria-label="Warenkorb">
@@ -364,7 +367,7 @@ export default function SushiShop({ karte, schliesstage }) {
           {korbliste()}
           {vorschlagZeile()}
           {!zeilen.length && <button type="button" className={s.kasseKnopf} disabled>Zur Kasse</button>}
-          <p className={s.korbFuss}>Abholung im NEO, Zollhofgarten 2, Heidelberg. Sicher bezahlen mit {ZAHLARTEN} und weiteren.</p>
+          <p className={s.korbFuss}>Abholung im NEO, Zollhofgarten 2, Heidelberg, alles in To-go-Verpackung. Sicher bezahlen mit {ZAHLARTEN} und weiteren.</p>
         </aside>
       </div>
 
@@ -399,6 +402,7 @@ export default function SushiShop({ karte, schliesstage }) {
               <h3>{dg.name}</h3>
               <div className={s.detailPreis}>{euro(dg.preis)}{dg.proPerson && <small> pro Person</small>}</div>
               {dg.beschr && <p className={s.detailBeschr}>{dg.beschr}</p>}
+              {toGo(dg) && <p className={s.toGo}>{toGo(dg)}</p>}
               {dg.veggie && <span className={s.markeText}>{dg.vegan ? 'vegan' : 'vegetarisch'}</span>}
               {dg.allergene.length > 0 && (
                 <div className={s.detailAllergene}>
