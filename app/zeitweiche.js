@@ -25,6 +25,9 @@ export const SAISON = {
   // bisherigen stehen wieder vorn. Bilder in public/img/weihnachten, Lightbox-Einträge GAL_IMGS 65–73 in app/inlineScripts.js
   // (3. Feld = dieser Schlüssel, Weiterblättern überspringt sie nach Ablauf).
   weihnachtsbilder: { bis: '2027-01-06' },
+  // Häuser-Kachel „l'ab Wiesloch, Loft & Studio, neu 2026“ (DE/EN, bodyHtml): der Zusatz „neu 2026“ gilt nur bis Jahresende,
+  // ab 1.1.2027 steht dort nur noch „Loft & Studio“ (Website-Check 18.12.2026)
+  'lab-neu': { bis: '2026-12-31' },
 };
 
 // ===== Sondertage laut Gastronaut =====
