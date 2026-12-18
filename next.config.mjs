@@ -7,6 +7,8 @@ const BAUKASTEN =
     : 'https://neo-baukasten-git-winter-sven-boops-projects.vercel.app';
 
 const nextConfig = {
+  // Fotos der Sushi-to-go-Karte liegen bei Gastronaut (Firebase Storage), /sushi
+  images: { remotePatterns: [{ protocol: 'https', hostname: 'firebasestorage.googleapis.com', pathname: '/v0/b/schillingroofbarhd.appspot.com/o/**' }] },
   async rewrites() {
     return [
       { source: '/menue-baukasten', destination: `${BAUKASTEN}/menue-baukasten` },
