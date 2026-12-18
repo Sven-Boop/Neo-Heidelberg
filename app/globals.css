@@ -139,6 +139,7 @@
     box-shadow: 0 0 10px rgba(74,222,128,0.6);
     animation: pulse-dot 2s ease-in-out infinite;
   }
+  .status-dot:empty { visibility: hidden; } /* Server-HTML leer, das Skript füllt sie nach Berliner Zeit */
   .status-dot.closed::before { background: #f87171; box-shadow: 0 0 10px rgba(248,113,113,0.5); }
   @keyframes pulse-dot {
     0%, 100% { transform: scale(1); opacity: 1; }

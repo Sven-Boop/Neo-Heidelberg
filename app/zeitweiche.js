@@ -78,6 +78,12 @@ const FEIERTAGE = {
 };
 const FEIERTAGE_BIS = FEIERTAGE.de.teile[FEIERTAGE.de.teile.length - 1][0];
 
+// Feiertage als Klartext für llms.txt (app/llms.txt/route.js): nur Teile, deren Tag noch nicht vorbei ist
+export function feiertageText(lang = 'de', tag = berlinTag()) {
+  const f = FEIERTAGE[lang] || FEIERTAGE.de;
+  return f.teile.filter(([t]) => t >= tag).map(([, text]) => text);
+}
+
 // Alle Weichen: Schlüssel → letzter sichtbarer Tag
 export const WEICHEN = {
   ...Object.fromEntries(Object.entries(ANGEBOTE).map(([k, v]) => [k, v.bis])),
@@ -115,7 +121,7 @@ try{t=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',m
 for(k in w)if(t>w[k])s.push(k);
 if(s.length)document.documentElement.setAttribute('data-zw-aus',s.join(' '))}catch(e){}})();`;
 
-// Zeile „Feiertage“ an der Markierung <!--FEIERTAGE--> (Kontaktteil der Startseite DE und EN)
+// Zeile „Feiertage“ an der Markierung <!--FEIERTAGE--> (Startbild und Kontaktteil der Startseite DE und EN)
 export function mitFeiertagen(html, lang) {
   const marke = '<!--FEIERTAGE-->';
   if (!html.includes(marke)) throw new Error('zeitweiche: Markierung nicht gefunden: ' + marke);
@@ -124,7 +130,8 @@ export function mitFeiertagen(html, lang) {
   const zeile =
     zeitweise('feiertage', `<span class="feiertage"><br>${f.titel}</span>`) +
     f.teile.map(([, text], i) => ' ' + zeitweise(`feiertag-${i + 1}`, `<span class="nb">${text}${i < letzter ? ',' : ''}</span>`)).join('');
-  return html.replace(marke, zeile);
+  // Seit 18.12.2026 (Website-Check) steht die Markierung auch im Startbild unter den Öffnungszeiten, darum jede Stelle ersetzen
+  return html.split(marke).join(zeile);
 }
 
 // ===== Für Statuszeile und strukturierte Daten =====
