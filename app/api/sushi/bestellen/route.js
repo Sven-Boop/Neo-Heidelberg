@@ -58,10 +58,10 @@ export async function POST(req) {
   if (!warenkorb.every((w) => frei.has(w.id))) return fehler('Zu dieser Zeit ist die Küche nicht besetzt. Bitte eine andere Abholzeit wählen.', 409);
 
   try {
-    const { url } = await zahlungAnlegen({ warenkorb, datum, zeit, name, email, telefon, anmerkung });
+    const { url, id } = await zahlungAnlegen({ warenkorb, datum, zeit, name, email, telefon, anmerkung });
     const summe = warenkorb.reduce((x, w) => x + gerichte.get(w.id).preis * w.anzahl, 0);
     console.log('Sushi-Bestellung angelegt', datum, zeit, summe.toFixed(2));
-    return Response.json({ ok: true, url });
+    return Response.json({ ok: true, url, id });
   } catch (e) {
     console.error('Sushi-Bestellung fehlgeschlagen', e);
     return fehler('Die Zahlung konnte nicht gestartet werden. Bitte noch einmal versuchen oder anrufen: 06221 7239099.', 502);

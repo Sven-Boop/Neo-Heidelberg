@@ -85,6 +85,20 @@ export default function DatenschutzPage() {
           automatisierter Spam-Einsendungen und enthält keine personenbezogenen Daten.
         </p>
 
+        <p>
+          <strong>Sushi to go (Bestellung zum Abholen):</strong> Wenn Sie unter neo-heidelberg.de/sushi
+          bestellen, übermittelt unser Server Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer,
+          Anmerkung, gewählte Gerichte und Abholzeit) an unseren Dienstleister Gastronaut, der die
+          Bestellung für uns verwaltet und an unsere Küche weitergibt. Bezahlt wird über den
+          Zahlungsdienst Mollie (Mollie B.V., Amsterdam); Ihre Zahlungsdaten geben Sie direkt bei
+          Mollie ein, wir erhalten sie nicht. Zweck ist allein die Abwicklung Ihrer Bestellung;
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung). Ihr Warenkorb sowie
+          Name, E-Mail-Adresse und Telefonnummer werden zusätzlich nur in Ihrem eigenen Browser
+          gespeichert (lokaler Speicher), damit Sie sie beim nächsten Mal nicht neu eingeben müssen;
+          Sie können sie jederzeit über die Browser-Einstellungen löschen. Für Bestell- und
+          Rechnungsdaten gelten die handels- und steuerrechtlichen Aufbewahrungsfristen.
+        </p>
+
         <h2>6. Newsletter</h2>
         <p>
           Für den Empfang unseres Newsletters verarbeiten wir Ihre E-Mail-Adresse auf Grundlage
@@ -104,7 +118,7 @@ export default function DatenschutzPage() {
         <h2>7. Externe Links und Dienste</h2>
         <p>
           Unsere Website verlinkt auf externe Angebote (z.&nbsp;B. das Reservierungssystem
-          Gastronaut, unsere Sushi-2-Go-Bestellseite zum Abholen, Instagram, Facebook und Tripadvisor). Beim
+          Gastronaut, Instagram, Facebook und Tripadvisor). Beim
           Anklicken dieser Links verlassen Sie unsere Website; es gelten die
           Datenschutzbestimmungen des jeweiligen Anbieters. Inhalte dieser Anbieter werden auf
           unserer Website nicht eingebettet.

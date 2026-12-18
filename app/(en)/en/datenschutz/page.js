@@ -106,8 +106,7 @@ export default function DatenschutzEN() {
 
         <h2>7. External links and services</h2>
         <p>
-          Our website links to external offerings (e.g. the Gastronaut reservation system, our
-          Sushi 2 Go pick-up ordering page, Instagram, Facebook and Tripadvisor). When you click
+          Our website links to external offerings (e.g. the Gastronaut reservation system, Instagram, Facebook and Tripadvisor). When you click
           these links, you leave our website; the privacy policy of the respective provider
           then applies. Content from these providers is not embedded on our website.
         </p>

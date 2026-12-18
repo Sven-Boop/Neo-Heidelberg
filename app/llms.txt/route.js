@@ -35,7 +35,7 @@ export function llmsText(tag = berlinTag()) {
   z.push('- Kalifornisches Sushi, handgerollt auf Bestellung; vegetarische und vegane Gerichte');
   z.push('- Signature Sharing Menu für zwei: vier Gänge, 125 € pro Person');
   z.push('- Bar mit hausgemachten Infusionen, Signatures, Weinkarte und Spirituosen; exklusiv buchbar auf Anfrage');
-  z.push('- Sushi 2 Go zum Abholen: https://www.ghostkitchen-heidelberg.de/neo-heidelberg');
+  z.push('- Sushi to go zum Abholen (online bestellen und bezahlen): https://www.neo-heidelberg.de/sushi');
   z.push('- Family Day: sonntags ab 16 Uhr, Kinderbetreuung auf Anfrage (Partner Grinsebacke)');
   z.push('- Gutscheine per E-Mail in jeder Höhe');
   z.push('- Hunde sind willkommen', '');

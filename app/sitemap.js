@@ -29,6 +29,12 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: 'https://www.neo-heidelberg.de/sushi',
+      lastModified: stand,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: 'https://www.neo-heidelberg.de/hochzeit',
       lastModified: stand,
       changeFrequency: 'monthly',

@@ -1,7 +1,7 @@
 // Täglicher Kontroll-Lauf für neo-heidelberg.de (GitHub Actions, Playwright).
 // Prüft: Startseite lädt, Anfrageformular ist klickbar und sendet wirklich (Kontroll-Anfrage mit
 // _kontrolle=1 → /api/anfrage → Resend → Resend-Testadresse statt Postfach), Hochzeits- und EN-Formular
-// sind da, der Reservieren-Knopf ist mobil sichtbar, die API-Route antwortet.
+// sind da, der Reservieren-Knopf ist mobil sichtbar, die API-Route antwortet, Sushi to go (/sushi) bestellt bis zur Kasse.
 // Schlägt etwas fehl → Exit 1 → GitHub schickt „All jobs have failed" an Sven.
 // Zusätzlich: Bericht per Mail an sven@bliss-group.de über /api/kontrolle (Ausweis = GitHub-OIDC-Token).
 //
@@ -135,6 +135,31 @@ async function trifft(page, selector) {
   // 6) API-Route antwortet — nur Erreichbarkeit, Honeypot verhindert jede Mail
   const api = await page.request.post(`${BASIS}/api/anfrage`, { multipart: { name: 'x', mail: 'x@x.de', _honey: 'bot' } }).catch(() => null);
   pruefe(api && api.status() === 200, `API-Route /api/anfrage erreichbar (HTTP ${api && api.status()})`);
+
+  // 7) Sushi to go (/sushi, seit 18.12.2026): Karte von Gastronaut da, Warenkorb und Kasse gehen,
+  //    Bestell-API erreicht Gastronaut (ungültige Uhrzeit -> erwartete Ablehnung, es entsteht nichts),
+  //    Kassenpreis = Shoppreis (Gastronaut rechnet die Summe mit price, die Zeilen mit takeAwayPrice).
+  const su = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const suAntw = await su.goto(BASIS + '/sushi', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  pruefe(suAntw && suAntw.ok(), `/sushi lädt (HTTP ${suAntw && suAntw.status()})`);
+  await su.waitForTimeout(1500);
+  const suGerichte = await su.locator('article').count();
+  pruefe(suGerichte >= 15, `/sushi zeigt die Karte (${suGerichte} Gerichte)`);
+  const einw = su.locator('.einw button').last(); if (await einw.count()) await einw.click().catch(() => {});
+  await su.locator('button:has-text("Hinzufügen")').first().click().catch(() => {});
+  await su.waitForTimeout(500);
+  const leiste = su.locator('button:has-text("Zur Kasse")').last();
+  pruefe(await leiste.isVisible().catch(() => false), '/sushi: Warenkorb-Leiste erscheint');
+  await leiste.click().catch(() => {});
+  await su.waitForTimeout(500);
+  pruefe(await su.locator('form button[type=submit]').isVisible().catch(() => false), '/sushi: Kasse öffnet');
+  const morgen = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const bestell = await su.request.post(`${BASIS}/api/sushi/bestellen`, { data: { warenkorb: [{ id: 'T339DgK1w22ijuwQJAIF', anzahl: 1 }], datum: morgen, zeit: '03:00', name: 'Kontrolle', email: 'kontrolle@example.com', telefon: '0000000000' } }).catch(() => null);
+  const bj = bestell ? await bestell.json().catch(() => ({})) : {};
+  pruefe(bj.ok === false && /Abholzeit|Gericht/.test(bj.fehler || ''), `Sushi-Bestell-API prüft bei Gastronaut (${bj.fehler || (bestell && bestell.status())})`);
+  const gk = await fetch('https://api.gastronaut.ai/v03/takeAway/neo-heidelberg').then((r) => r.json()).catch(() => null);
+  const schief = ((gk && gk.meals) || []).filter((m) => m.active !== false && m.showOnTakeAway !== false && m.takeAwayPrice != null && Number(m.price) !== Number(m.takeAwayPrice));
+  pruefe(!!gk && schief.length === 0, `Gastronaut: Kassenpreis = Shoppreis (${gk ? schief.map((m) => m.translations?.de?.title).join(', ') || 'alle gleich' : 'API nicht erreichbar'})`);
 
   await browser.close();
 

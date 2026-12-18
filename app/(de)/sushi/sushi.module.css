@@ -62,6 +62,7 @@
 .zeile1 { display: flex; align-items: baseline; gap: 20px; }
 .zeile1 h3 { margin: 0; font-size: 21px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
 .preis { margin-left: auto; flex: none; font-size: 19px; font-weight: 700; color: #ccd5df; }
+.proPerson { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; letter-spacing: .04em; color: var(--fg-mute2); text-align: right; }
 .beschr { margin: 10px 0 0; font-size: 15.5px; font-weight: 300; line-height: 1.6; color: #ccd5df; max-width: 560px; }
 .zeile3 { margin-top: 16px; display: flex; align-items: center; gap: 18px; }
 .allergenKnopf { background: none; border: 0; color: var(--fg-mute2); font-size: 10.5px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; padding: 6px 0; }
@@ -181,4 +182,28 @@
   .kasseKopf { height: 60px; padding: 0 18px; }
   .kasseInhalt { padding: 22px 20px 10px; }
   .kasseFuss { padding: 4px 20px calc(18px + env(safe-area-inset-bottom)); }
+}
+
+/* Dankeseite */
+.dankeBuehne { height: 420px; }
+.danke { max-width: 640px; margin: 0 auto; padding: 8px 24px 80px; }
+.dankeAbhol { border: 1px solid var(--accent); padding: 26px 28px; }
+.dankeAbhol span { display: block; font-size: 11px; font-weight: 900; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.dankeAbhol strong { display: block; margin-top: 10px; font-size: 28px; font-weight: 900; line-height: 1.2; }
+.dankeAbhol p { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #ccd5df; }
+.dankeAbhol a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.dankeListe { margin-top: 36px; }
+.dankeListe h4 { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; color: #ccd5df; }
+.dankeZeile { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
+.dankeZeile > span:first-child { color: #ccd5df; font-size: 14px; }
+.dankeKnoepfe { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dankeKnoepfe a { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 0; }
+.dankeZweit { min-height: 56px; border: 1px solid rgba(255,255,255,.3); color: #fff; font-size: 12px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.dankeZweit:hover { background: #fff; color: var(--bg); }
+@media (max-width: 900px) {
+  .dankeBuehne { height: 380px; }
+  .danke { padding: 0 20px 60px; }
+  .dankeAbhol { padding: 22px 20px; }
+  .dankeAbhol strong { font-size: 23px; }
+  .dankeKnoepfe { grid-template-columns: 1fr; }
 }

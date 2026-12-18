@@ -41,7 +41,8 @@ export function aufbereiten(j) {
         .map((m) => ({
           id: m.id,
           name: m.translations?.de?.title || m.shortName || '',
-          beschr: text(m.translations?.de?.description),
+          beschr: text(m.translations?.de?.description).replace(/^Preis pro Person,?\s*/, ''),
+          proPerson: /^Preis pro Person/.test(text(m.translations?.de?.description)),
           preis: zahl(m.takeAwayPrice) ?? zahl(m.price) ?? 0,
           bild: typeof m.image === 'string' && m.image.startsWith('http') ? m.image : null,
           allergene: (m.allergens || []).map((a) => ALLERGEN_NAMEN[a]).filter(Boolean),
@@ -109,4 +110,24 @@ export async function zahlungAnlegen({ warenkorb, datum, zeit, name, email, tele
   try { j = JSON.parse(t); } catch {}
   if (!r.ok || !j?.paymentUrl) throw new Error('createPayment ' + r.status + ' ' + t.slice(0, 200));
   return { url: j.paymentUrl, id: j.payableItemId };
+}
+
+// Stand einer Zahlung (für die Dankeseite): { status, betrag, produkte:[{titel, anzahl, preis}] } oder null.
+// Gastronaut liefert hier keine persönlichen Daten, nur Betrag, Gerichte und Status.
+export async function zahlungsStand(id) {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(String(id || ''))) return null;
+  try {
+    const r = await fetch(`https://api.gastronaut.ai/v02/payableItems/${RID}/${id}`, { headers: { 'X-Origin': 'take-away' }, cache: 'no-store' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    const st = String(j.status || '').toLowerCase();
+    const status = /succe|paid|complete|success|captured|authori/.test(st) ? 'bezahlt' : /fail|cancel|expire|abort/.test(st) ? 'abgebrochen' : 'offen';
+    return {
+      status, roh: st,
+      betrag: (j.amount || 0) / 100,
+      produkte: (j.products || []).map((p) => ({ titel: p.title?.de || p.title?.en || '', anzahl: Number(p.amount) || 1, preis: (p.price || 0) / 100 })),
+    };
+  } catch {
+    return null;
+  }
 }

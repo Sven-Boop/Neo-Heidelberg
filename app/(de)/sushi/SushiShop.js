@@ -90,7 +90,8 @@ export default function SushiShop({ karte, schliesstage }) {
       });
       const j = await r.json().catch(() => ({}));
       if (j.ok && j.url) {
-        try { localStorage.removeItem(SPEICHER); } catch {}
+        // Warenkorb bleibt, bis die Dankeseite die Zahlung bestätigt sieht (bei Abbruch ist er noch da)
+        try { localStorage.setItem('neo-sushi-letzte', JSON.stringify({ id: j.id, datum: tag, zeit, label: tagObj.label, name: daten.name.trim().split(' ')[0], zeilen: zeilen.map((z) => [z.g.name, z.n, z.g.preis]), summe, am: Date.now() })); } catch {}
         window.location.href = j.url;
         return;
       }
@@ -190,7 +191,7 @@ export default function SushiShop({ karte, schliesstage }) {
                   <div className={s.inhalt}>
                     <div className={s.zeile1}>
                       <h3>{g.name}</h3>
-                      <span className={s.preis}>{euro(g.preis)}</span>
+                      <span className={s.preis}>{euro(g.preis)}{g.proPerson && <small className={s.proPerson}>pro Person</small>}</span>
                     </div>
                     {g.beschr && <p className={s.beschr}>{g.beschr}</p>}
                     {g.veggie && <p className={`${s.veggie} ${s.veggieZeile}`}>{g.vegan ? 'vegan' : 'vegetarisch'}</p>}
