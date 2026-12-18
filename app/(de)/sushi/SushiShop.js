@@ -6,20 +6,47 @@ import s from './sushi.module.css';
 
 const euro = (v) => v.toFixed(2).replace('.', ',') + ' €';
 const SPEICHER = 'neo-sushi-korb';
+const ZAHLARTEN = 'Kreditkarte, Apple Pay, Google Pay, PayPal';
+
+// Gerichte mit demselben Foto direkt hintereinander (etwa Edamame in drei Sorten) werden eine Karte mit Sorten
+function eintraege(r) {
+  const aus = [];
+  for (const g of r.gerichte) {
+    const vor = aus[aus.length - 1];
+    if (g.bild && vor && vor.bild === g.bild) vor.sorten.push(g);
+    else aus.push({ id: g.id, bild: g.bild, sorten: [g] });
+  }
+  return aus.map((e) => {
+    if (e.sorten.length < 2) return { ...e, g: e.sorten[0] };
+    const w = e.sorten.map((g) => g.name.split(' '));
+    let n = 0;
+    while (w.every((x) => x.length > n + 1 && x[n] === w[0][n])) n++;
+    const name = w[0].slice(0, n).join(' ') || e.sorten[0].name;
+    return { ...e, name, sorten: e.sorten.map((g, i) => ({ ...g, sorte: w[i].slice(n).join(' ') || g.name })) };
+  });
+}
 
 export default function SushiShop({ karte, schliesstage }) {
   const rubriken = karte?.rubriken || [];
-  const gerichte = useMemo(() => new Map(rubriken.flatMap((r) => r.gerichte.map((g) => [g.id, { ...g, rubrik: r.titel }]))), [rubriken]);
+  const gerichte = useMemo(
+    () => new Map(rubriken.flatMap((r) => {
+      const gruppenBild = r.gerichte.every((x) => !x.bild) ? r.bild : null;
+      return r.gerichte.map((g) => [g.id, { ...g, rubrik: r.titel, gruppenBild }]);
+    })),
+    [rubriken]
+  );
+  const bildVon = (g) => g?.bild || g?.gruppenBild || null;
 
   // Warenkorb (bleibt beim Neuladen erhalten)
   const [korb, setKorb] = useState({});
+  const [zuletzt, setZuletzt] = useState(null); // { id, t } für Hinweis und Aufleuchten im Warenkorb
   useEffect(() => {
     try {
       const alt = JSON.parse(localStorage.getItem(SPEICHER) || '{}');
       setKorb(Object.fromEntries(Object.entries(alt).filter(([id, n]) => gerichte.has(id) && n > 0)));
     } catch {}
   }, [gerichte]);
-  const aendern = (id, d) =>
+  const aendern = (id, d) => {
     setKorb((k) => {
       const n = Math.max(0, Math.min(20, (k[id] || 0) + d));
       const neu = { ...k, [id]: n };
@@ -27,9 +54,23 @@ export default function SushiShop({ karte, schliesstage }) {
       try { localStorage.setItem(SPEICHER, JSON.stringify(neu)); } catch {}
       return neu;
     });
+    if (d > 0) setZuletzt({ id, t: Date.now() });
+  };
+  useEffect(() => {
+    if (!zuletzt) return;
+    const t = setTimeout(() => setZuletzt(null), 2600);
+    return () => clearTimeout(t);
+  }, [zuletzt]);
   const zeilen = Object.entries(korb).filter(([id]) => gerichte.has(id)).map(([id, n]) => ({ g: gerichte.get(id), n }));
   const summe = zeilen.reduce((x, z) => x + z.g.preis * z.n, 0);
   const stueck = zeilen.reduce((x, z) => x + z.n, 0);
+
+  // Dazu passt: Edamame, solange keins im Warenkorb ist
+  const vorschlag = useMemo(
+    () => [...gerichte.values()].filter((g) => /^edamame/i.test(g.name)).sort((a, b) => a.preis - b.preis)[0] || null,
+    [gerichte]
+  );
+  const zeigVorschlag = vorschlag && zeilen.length > 0 && !zeilen.some((z) => /^edamame/i.test(z.g.name));
 
   // Abholzeiten erst im Browser (hängen an der Uhrzeit)
   const [tage, setTage] = useState(null);
@@ -42,7 +83,6 @@ export default function SushiShop({ karte, schliesstage }) {
   }, [karte, schliesstage]);
   const tagObj = tage?.find((t) => t.datum === tag);
   const waehleTag = (d) => { setTag(d); const t = tage.find((x) => x.datum === d); setZeit(t?.zeiten[0] || ''); };
-  const abholText = tagObj ? `${tagObj.label}, ${zeit} Uhr` : '';
 
   // Rubrik-Leiste folgt dem Scrollen
   const [aktiv, setAktiv] = useState(rubriken[0]?.id);
@@ -61,16 +101,20 @@ export default function SushiShop({ karte, schliesstage }) {
     if (el && leiste.current) leiste.current.scrollTo({ left: el.offsetLeft - 20, behavior: 'smooth' });
   }, [aktiv]);
 
-  const [offen, setOffen] = useState({}); // Allergene je Gericht
+  // Großansicht eines Gerichts und Kasse
   const [kasse, setKasse] = useState(false);
+  const [detail, setDetail] = useState(null);
+  const [detailN, setDetailN] = useState(1);
+  const [allergeneAuf, setAllergeneAuf] = useState(false);
+  const zeigDetail = (id) => { setDetail(id); setDetailN(1); setAllergeneAuf(false); };
+  const ueberlagert = kasse || !!detail;
   useEffect(() => {
-    document.body.style.overflow = kasse ? 'hidden' : '';
-    const esc = (e) => e.key === 'Escape' && setKasse(false);
+    document.body.style.overflow = ueberlagert ? 'hidden' : '';
+    const esc = (e) => { if (e.key === 'Escape') { setKasse(false); setDetail(null); } };
     window.addEventListener('keydown', esc);
     return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', esc); };
-  }, [kasse]);
+  }, [ueberlagert]);
 
-  // Kasse
   const [daten, setDaten] = useState({ name: '', email: '', telefon: '', anmerkung: '', _honey: '' });
   useEffect(() => { try { setDaten((d) => ({ ...d, ...JSON.parse(localStorage.getItem('neo-sushi-gast') || '{}') })); } catch {} }, []);
   const [sendet, setSendet] = useState(false);
@@ -102,45 +146,119 @@ export default function SushiShop({ karte, schliesstage }) {
     setSendet(false);
   }
 
-  const Menge = ({ id, n }) =>
+  // Bausteine (als Funktionen aufgerufen, damit Bilder beim Hinzufügen nicht neu geladen werden)
+  const menge = (id, n) =>
     n ? (
       <div className={s.menge}>
-        <button type="button" onClick={() => aendern(id, -1)} aria-label="eins weniger">−</button>
+        <button type="button" onClick={() => aendern(id, -1)} aria-label={n === 1 ? 'entfernen' : 'eins weniger'}>{n === 1 ? <Muell /> : '−'}</button>
         <b>{n}</b>
         <button type="button" onClick={() => aendern(id, 1)} aria-label="eins mehr">+</button>
       </div>
     ) : (
-      <button type="button" className={s.rein} onClick={() => aendern(id, 1)}>Hinzufügen</button>
+      <button type="button" className={s.rein} onClick={() => aendern(id, 1)}><span aria-hidden="true">+</span>Hinzufügen</button>
     );
 
-  const Abholwahl = ({ klein }) =>
-    tage === null ? (
-      <div className={s.abholung}><span>Abholen</span><em>Zeiten werden geladen</em></div>
-    ) : tage.length ? (
-      <div className={`${s.abholung} ${klein ? s.abholungKlein : ''}`}>
-        <span>Abholen</span>
-        <select value={tag} onChange={(e) => waehleTag(e.target.value)} aria-label="Abholtag">
-          {tage.map((t) => <option key={t.datum} value={t.datum}>{t.label}</option>)}
-        </select>
-        <select value={zeit} onChange={(e) => setZeit(e.target.value)} aria-label="Abholzeit">
-          {tagObj?.zeiten.map((z) => <option key={z} value={z}>{z} Uhr</option>)}
-        </select>
-      </div>
-    ) : (
-      <div className={s.abholung}><span>Abholen</span><em>Gerade keine Abholzeiten frei</em></div>
-    );
-
-  const Korbliste = () => (
-    <div className={s.korbListe}>
-      {zeilen.length ? zeilen.map(({ g, n }) => (
-        <div className={s.korbZeile} key={g.id}>
-          <span className={s.korbName}>{g.name}</span>
-          <Menge id={g.id} n={n} />
-          <span className={s.korbPreis}>{euro(g.preis * n)}</span>
-        </div>
-      )) : <p className={s.korbLeer}>Noch nichts ausgewählt. Such dir deine Rolls aus, wir rollen sie frisch.</p>}
+  const abholwahl = (klein) => (
+    <div className={`${s.abholung} ${klein ? s.abholungKlein : ''}`}>
+      <span>Abholen</span>
+      {tage === null ? <em>Zeiten werden geladen</em> : tage.length ? (
+        <>
+          <select value={tag} onChange={(e) => waehleTag(e.target.value)} aria-label="Abholtag">
+            {tage.map((t) => <option key={t.datum} value={t.datum}>{t.label}</option>)}
+          </select>
+          <select value={zeit} onChange={(e) => setZeit(e.target.value)} aria-label="Abholzeit">
+            {tagObj?.zeiten.map((z) => <option key={z} value={z}>{z} Uhr</option>)}
+          </select>
+        </>
+      ) : <em>Gerade keine Abholzeiten frei</em>}
     </div>
   );
+
+  const daumen = (g, gr = 64) => {
+    const b = bildVon(g);
+    return (
+      <span className={s.daumen} style={{ width: gr, height: gr }}>
+        {b ? <Image src={b} alt="" fill sizes={`${gr * 2}px`} /> : <img src="/img/neo-logo-weiss.png" alt="" className={s.daumenLogo} />}
+      </span>
+    );
+  };
+
+  const korbliste = () => (
+    <div className={s.korbListe}>
+      {zeilen.length ? zeilen.map(({ g, n }) => (
+        <div className={`${s.korbZeile} ${zuletzt?.id === g.id ? s.blitz : ''}`} key={g.id}>
+          <button type="button" className={s.korbBild} onClick={() => zeigDetail(g.id)} aria-label={g.name + ' ansehen'}>{daumen(g)}</button>
+          <div className={s.korbMitte}>
+            <span className={s.korbName}>{g.name}</span>
+            <span className={s.korbEinzel}>{euro(g.preis)}{g.proPerson ? ' pro Person' : ''}</span>
+            {menge(g.id, n)}
+          </div>
+          <span className={s.korbPreis}>{euro(g.preis * n)}</span>
+        </div>
+      )) : (
+        <div className={s.korbLeer}>
+          <p>Dein Warenkorb ist noch leer.</p>
+          <p>Such dir deine Rolls aus der Karte aus, wir rollen sie frisch für dich.</p>
+        </div>
+      )}
+    </div>
+  );
+
+  const vorschlagZeile = () =>
+    zeigVorschlag ? (
+      <div className={s.vorschlag}>
+        {daumen(vorschlag, 48)}
+        <div><span>Dazu passt</span><b>{vorschlag.name}</b></div>
+        <button type="button" onClick={() => aendern(vorschlag.id, 1)} aria-label={vorschlag.name + ' hinzufügen'}>+ {euro(vorschlag.preis)}</button>
+      </div>
+    ) : null;
+
+  const karteEl = (e, breit) => {
+    const g = e.g;
+    if (!g) {
+      return (
+        <article key={e.id} className={`${s.karte} ${breit ? s.karteBreit : ''}`}>
+          <button type="button" className={s.karteBild} onClick={() => zeigDetail(e.sorten[0].id)} aria-label={e.name + ' ansehen'}>
+            <Image src={e.bild} alt={e.name} fill sizes={breit ? '(max-width: 900px) 100vw, 520px' : '(max-width: 900px) 100vw, 440px'} />
+          </button>
+          <div className={s.karteText}>
+            <h3><button type="button" onClick={() => zeigDetail(e.sorten[0].id)}>{e.name}</button></h3>
+            <div className={s.sorten}>
+              {e.sorten.map((x) => (
+                <div key={x.id} className={s.sorte}>
+                  <button type="button" className={s.sorteName} onClick={() => zeigDetail(x.id)}>
+                    <b>{x.sorte}<i>{euro(x.preis)}</i></b>
+                    {x.beschr && <small>{x.beschr}</small>}
+                  </button>
+                  {korb[x.id] ? menge(x.id, korb[x.id]) : (
+                    <button type="button" className={s.plus} onClick={() => aendern(x.id, 1)} aria-label={x.name + ' hinzufügen'}>+</button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      );
+    }
+    return (
+      <article key={e.id} className={`${s.karte} ${breit ? s.karteBreit : ''} ${g.bild ? '' : s.karteOhneBild}`}>
+        {g.bild && (
+          <button type="button" className={s.karteBild} onClick={() => zeigDetail(g.id)} aria-label={g.name + ' ansehen'}>
+            <Image src={g.bild} alt={g.name} fill sizes={breit ? '(max-width: 900px) 100vw, 520px' : '(max-width: 900px) 100vw, 440px'} />
+          </button>
+        )}
+        <div className={s.karteText}>
+          <h3><button type="button" onClick={() => zeigDetail(g.id)}>{g.name}</button></h3>
+          {g.veggie && <span className={s.markeText}>{g.vegan ? 'vegan' : 'vegetarisch'}</span>}
+          {g.beschr && <p className={s.beschr}>{g.beschr}</p>}
+          <div className={s.karteFuss}>
+            <span className={s.preis}>{euro(g.preis)}{g.proPerson && <small className={s.proPerson}>pro Person</small>}</span>
+            {menge(g.id, korb[g.id] || 0)}
+          </div>
+        </div>
+      </article>
+    );
+  };
 
   if (!karte) {
     return (
@@ -154,16 +272,26 @@ export default function SushiShop({ karte, schliesstage }) {
     );
   }
 
+  const dg = detail ? gerichte.get(detail) : null;
+  const dBild = dg ? bildVon(dg) : null;
+  const imKorb = dg ? korb[dg.id] || 0 : 0;
+  const neu = zuletzt ? gerichte.get(zuletzt.id) : null;
+  const zumKorb = () => {
+    if (window.matchMedia('(max-width: 900px)').matches) return setKasse(true);
+    const k = document.getElementById('warenkorb');
+    k?.classList.remove(s.puls); void k?.offsetWidth; k?.classList.add(s.puls);
+  };
+
   return (
     <div className={s.seite}>
-      <Kopf status={tage?.[0] ? `${tage[0].label} ab ${tage[0].zeiten[0]}` : ''} />
+      <Kopf status={tage?.[0] ? `${tage[0].label} ab ${tage[0].zeiten[0]}` : ''} stueck={stueck} summe={summe} onKorb={zumKorb} />
 
       <section className={s.buehne}>
         <Image src="/menu/sushi2go.webp" alt="T N T Roll mit Jalapeño auf schwarzem Teller" fill priority sizes="100vw" className={s.buehneBild} />
         <div className={s.buehneText}>
           <h1>Sushi<br />to go</h1>
           <p>Die Rolls aus dem NEO, frisch gerollt zum Mitnehmen. Online bestellen und bezahlen, am Tresen abholen.</p>
-          <Abholwahl />
+          {abholwahl(false)}
         </div>
       </section>
 
@@ -177,49 +305,66 @@ export default function SushiShop({ karte, schliesstage }) {
 
       <div className={s.raster}>
         <main>
-          {rubriken.map((r) => (
-            <section key={r.id} id={`r-${r.id}`} className={s.rubrik}>
-              <h2>{r.titel}</h2>
-              {r.gerichte.every((g) => !g.bild) && r.bild && (
-                <div className={s.rubrikBild}><Image src={r.bild} alt="" fill sizes="(max-width: 900px) 100vw, 860px" /></div>
-              )}
-              {r.gerichte.map((g) => (
-                <article key={g.id} className={`${s.gericht} ${g.bild ? '' : s.ohneBild}`}>
-                  {g.bild && (
-                    <div className={s.bild}><Image src={g.bild} alt={g.name} fill sizes="(max-width: 900px) 96px, 168px" /></div>
-                  )}
-                  <div className={s.inhalt}>
-                    <div className={s.zeile1}>
-                      <h3>{g.name}</h3>
-                      <span className={s.preis}>{euro(g.preis)}{g.proPerson && <small className={s.proPerson}>pro Person</small>}</span>
+          {rubriken.map((r, ri) => {
+            const gruppe = r.gerichte.every((g) => !g.bild) && r.bild;
+            const vorsatz = r.titel.split(' ')[0] + ' ';
+            return (
+              <section key={r.id} id={`r-${r.id}`} className={s.rubrik}>
+                <h2>{r.titel}</h2>
+                {gruppe ? (
+                  <div className={s.gruppe}>
+                    <div className={s.gruppeBild}><Image src={r.bild} alt={r.titel} fill sizes="(max-width: 900px) 100vw, 400px" /></div>
+                    <div className={s.kacheln}>
+                      {r.gerichte.map((g) => (
+                        <article key={g.id} className={s.kachel}>
+                          <button type="button" className={s.kachelName} onClick={() => zeigDetail(g.id)}>
+                            {g.name.startsWith(vorsatz) ? g.name.slice(vorsatz.length) : g.name}
+                            {g.veggie && <small>{g.vegan ? 'vegan' : 'vegetarisch'}</small>}
+                          </button>
+                          <span className={s.kachelPreis}>{euro(g.preis)}</span>
+                          {korb[g.id] ? menge(g.id, korb[g.id]) : (
+                            <button type="button" className={s.plus} onClick={() => aendern(g.id, 1)} aria-label={g.name + ' hinzufügen'}>+</button>
+                          )}
+                        </article>
+                      ))}
                     </div>
-                    {g.beschr && <p className={s.beschr}>{g.beschr}</p>}
-                    {g.veggie && <p className={`${s.veggie} ${s.veggieZeile}`}>{g.vegan ? 'vegan' : 'vegetarisch'}</p>}
-                    <div className={s.zeile3}>
-                      {g.allergene.length > 0 && (
-                        <button type="button" className={s.allergenKnopf} aria-expanded={!!offen[g.id]} onClick={() => setOffen((o) => ({ ...o, [g.id]: !o[g.id] }))}>
-                          Allergene
-                        </button>
-                      )}
-                      {g.veggie && <span className={s.veggie}>{g.vegan ? 'vegan' : 'vegetarisch'}</span>}
-                      <Menge id={g.id} n={korb[g.id] || 0} />
-                    </div>
-                    {offen[g.id] && <p className={s.allergene}>Enthält {g.allergene.join(', ')}</p>}
                   </div>
-                </article>
-              ))}
-            </section>
-          ))}
+                ) : (
+                  <div className={s.karten}>
+                    {(() => {
+                      const alle = eintraege(r);
+                      const mit = alle.filter((e) => e.bild);
+                      const ohne = alle.filter((e) => !e.bild);
+                      return [
+                        ...mit.map((e, i) => karteEl(e, ri === 0 || (mit.length % 2 === 1 && i === mit.length - 1))),
+                        ...ohne.map((e) => karteEl(e, false)),
+                      ];
+                    })()}
+                  </div>
+                )}
+              </section>
+            );
+          })}
           <p className={s.hinweis}>Alle Preise zum Mitnehmen inklusive Mehrwertsteuer. Fragen zu Allergenen beantwortet dir das Team unter <a href="tel:+4962217239099">06221 7239099</a>.</p>
         </main>
 
-        <aside className={s.korb}>
-          <h4>Deine Bestellung</h4>
-          <Korbliste />
-          <div className={s.korbAbhol}>{abholText ? <>Abholung {abholText}<br /></> : null}NEO, Zollhofgarten 2, Heidelberg</div>
-          <div className={s.summe}><span>Summe</span><strong>{euro(summe)}</strong></div>
-          <button type="button" className={s.kasseKnopf} disabled={!zeilen.length || !tage?.length} onClick={() => setKasse(true)}>Zur Kasse</button>
-          <p className={s.korbFuss}>Bezahlt wird online über Mollie, die Bestellung geht direkt an unsere Sushi-Küche</p>
+        <aside className={s.korb} id="warenkorb" aria-label="Warenkorb">
+          <div className={s.korbKopf}>
+            <h4>Warenkorb</h4>
+            {stueck > 0 && <span>{stueck} Artikel</span>}
+          </div>
+          {zeilen.length > 0 && (
+            <div className={s.korbOben}>
+              <div className={s.summe}><span>Summe</span><strong>{euro(summe)}</strong></div>
+              <p className={s.mwst}>inklusive Mehrwertsteuer</p>
+              <button type="button" className={s.kasseKnopf} disabled={!tage?.length} onClick={() => setKasse(true)}>Zur Kasse</button>
+              {abholwahl(true)}
+            </div>
+          )}
+          {korbliste()}
+          {vorschlagZeile()}
+          {!zeilen.length && <button type="button" className={s.kasseKnopf} disabled>Zur Kasse</button>}
+          <p className={s.korbFuss}>Abholung im NEO, Zollhofgarten 2, Heidelberg. Sicher bezahlen mit {ZAHLARTEN} und weiteren.</p>
         </aside>
       </div>
 
@@ -228,10 +373,53 @@ export default function SushiShop({ karte, schliesstage }) {
         <div><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/speisekarte">Speisekarte</a></div>
       </div>
 
-      {stueck > 0 && !kasse && (
+      {neu && !ueberlagert && (
+        <div className={s.toast} role="status" key={zuletzt.t}>
+          {daumen(neu, 44)}
+          <div><span>Im Warenkorb</span><b>{neu.name}</b></div>
+          <strong>{euro(summe)}</strong>
+        </div>
+      )}
+
+      {stueck > 0 && !ueberlagert && (
         <button type="button" className={s.leiste} onClick={() => setKasse(true)}>
           <span className={s.anz}>{stueck}</span><span className={s.leisteText}>Zur Kasse</span><strong>{euro(summe)}</strong>
         </button>
+      )}
+
+      {dg && (
+        <div className={`${s.huelle} ${s.huelleMitte}`} onClick={(e) => e.target === e.currentTarget && setDetail(null)}>
+          <div className={`${s.detail} ${dBild ? '' : s.detailOhneBild}`} role="dialog" aria-modal="true" aria-label={dg.name}>
+            <button type="button" className={s.detailZu} onClick={() => setDetail(null)} aria-label="Schließen">×</button>
+            {dBild && (
+              <div className={s.detailBild}><Image src={dBild} alt={dg.name} fill sizes="(max-width: 900px) 100vw, 620px" /></div>
+            )}
+            <div className={s.detailText}>
+              <span className={s.detailRubrik}>{dg.rubrik}</span>
+              <h3>{dg.name}</h3>
+              <div className={s.detailPreis}>{euro(dg.preis)}{dg.proPerson && <small> pro Person</small>}</div>
+              {dg.beschr && <p className={s.detailBeschr}>{dg.beschr}</p>}
+              {dg.veggie && <span className={s.markeText}>{dg.vegan ? 'vegan' : 'vegetarisch'}</span>}
+              {dg.allergene.length > 0 && (
+                <div className={s.detailAllergene}>
+                  <button type="button" className={s.allergenKnopf} aria-expanded={allergeneAuf} onClick={() => setAllergeneAuf(!allergeneAuf)}>Allergene</button>
+                  {allergeneAuf && <p className={s.allergene}>Enthält {dg.allergene.join(', ')}</p>}
+                </div>
+              )}
+              <div className={s.detailKauf}>
+                <div className={s.menge}>
+                  <button type="button" onClick={() => setDetailN(Math.max(1, detailN - 1))} aria-label="eins weniger">−</button>
+                  <b>{detailN}</b>
+                  <button type="button" onClick={() => setDetailN(Math.min(20, detailN + 1))} aria-label="eins mehr">+</button>
+                </div>
+                <button type="button" className={`${s.kasseKnopf} ${s.bestellKnopf}`} onClick={() => { aendern(dg.id, detailN); setDetail(null); }}>
+                  <span>In den Warenkorb</span><span>{euro(dg.preis * detailN)}</span>
+                </button>
+              </div>
+              {imKorb > 0 && <p className={s.detailImKorb}>Schon {imKorb} im Warenkorb</p>}
+            </div>
+          </div>
+        </div>
       )}
 
       {kasse && (
@@ -240,13 +428,16 @@ export default function SushiShop({ karte, schliesstage }) {
             <div className={s.kasseKopf}>
               <button type="button" className={s.kasseZu} onClick={() => setKasse(false)} aria-label="Zurück zur Karte">‹</button>
               <h2>Kasse</h2>
+              {stueck > 0 && <span className={s.kasseAnz}>{stueck} Artikel</span>}
             </div>
             <div className={s.kasseInhalt}>
-              <h4>Abholung im NEO</h4>
-              <Abholwahl klein />
               <h4>Deine Bestellung</h4>
-              <Korbliste />
+              {korbliste()}
+              {vorschlagZeile()}
               <div className={s.summe}><span>Summe</span><strong>{euro(summe)}</strong></div>
+              <h4>Abholung im NEO</h4>
+              {abholwahl(true)}
+              <p className={s.korbOrt}>Zollhofgarten 2, Heidelberg, am Tresen</p>
               <h4>Deine Angaben</h4>
               <label className={s.feld}><span>Name</span><input required autoComplete="name" value={daten.name} onChange={(e) => setDaten({ ...daten, name: e.target.value })} /></label>
               <label className={s.feld}><span>E-Mail für die Bestätigung</span><input required type="email" autoComplete="email" value={daten.email} onChange={(e) => setDaten({ ...daten, email: e.target.value })} /></label>
@@ -259,7 +450,7 @@ export default function SushiShop({ karte, schliesstage }) {
               <button type="submit" className={`${s.kasseKnopf} ${s.bestellKnopf}`} disabled={sendet || !zeilen.length || !tage?.length}>
                 {sendet ? 'Einen Moment' : <><span>Zahlungspflichtig bestellen</span><span>{euro(summe)}</span></>}
               </button>
-              <p className={s.korbFuss}>Weiter zur Zahlung bei Mollie mit Karte, Sofortüberweisung und weiteren. Mit der Bestellung gelten unsere <a href="/datenschutz" target="_blank">Datenschutzhinweise</a>.</p>
+              <p className={s.korbFuss}>Weiter zur sicheren Zahlung bei Mollie mit {ZAHLARTEN} und weiteren. Mit der Bestellung gelten unsere <a href="/datenschutz" target="_blank">Datenschutzhinweise</a>.</p>
             </div>
           </form>
         </div>
@@ -268,7 +459,15 @@ export default function SushiShop({ karte, schliesstage }) {
   );
 }
 
-function Kopf({ status }) {
+function Muell() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </svg>
+  );
+}
+
+function Kopf({ status, stueck = 0, summe = 0, onKorb }) {
   return (
     <header className={s.kopf}>
       <div className={s.kopfIn}>
@@ -276,6 +475,17 @@ function Kopf({ status }) {
         <a href="/" className={s.logo}><img src="/img/neo-logo-weiss.png" alt="NEO" width="46" height="46" /></a>
         <div className={s.kopfTitel}>Sushi to go</div>
         {status && <div className={s.kopfStatus}><i />{status}</div>}
+        {onKorb && (
+          <button type="button" className={s.kopfKorb} onClick={onKorb} aria-label={`Warenkorb, ${stueck} Artikel`}>
+            <span className={s.kopfTasche}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M5 8h14l-1.2 12H6.2L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" />
+              </svg>
+              {stueck > 0 && <span className={s.kopfAnz}>{stueck}</span>}
+            </span>
+            {stueck > 0 && <b>{euro(summe)}</b>}
+          </button>
+        )}
       </div>
     </header>
   );
