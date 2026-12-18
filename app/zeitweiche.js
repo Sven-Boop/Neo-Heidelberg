@@ -17,6 +17,16 @@ export const ANGEBOTE = {
   silvester: { bis: '2026-12-31' },
 };
 
+// ===== Saisonbilder =====
+export const SAISON = {
+  // Weihnachtsfotos (Shooting „NEO X-MAS Dezember 2026“, Selina Gargiullo; Sven 17.12.2026: „auch teilweise auf der Homepage
+  // für die Weihnachtsstimmung“): auf / und /en sechs vorn in „Ein Abend im NEO“ (die letzten sechs bisherigen rücken solange in
+  // die Lightbox, Regel am Ende von app/globals.css) und drei vorn in „Das Neo in Bildern“. Ab 7.1.2027 sind sie weg und die
+  // bisherigen stehen wieder vorn. Bilder in public/img/weihnachten, Lightbox-Einträge GAL_IMGS 65–73 in app/inlineScripts.js
+  // (3. Feld = dieser Schlüssel, Weiterblättern überspringt sie nach Ablauf).
+  weihnachtsbilder: { bis: '2027-01-06' },
+};
+
 // ===== Sondertage laut Gastronaut =====
 // Quelle: Firestore restaurants/neo-heidelberg/reservationDates und das öffentliche Buchungs-Widget (freie Zeiten je Tag),
 // gelesen am 13.12.2026 für 13.12.2026 bis 31.01.2027. Wie in 0b084d2: Ein Tag, an dem Gastronaut „Restaurant ist geschlossen“
@@ -67,6 +77,7 @@ const FEIERTAGE_BIS = FEIERTAGE.de.teile[FEIERTAGE.de.teile.length - 1][0];
 // Alle Weichen: Schlüssel → letzter sichtbarer Tag
 export const WEICHEN = {
   ...Object.fromEntries(Object.entries(ANGEBOTE).map(([k, v]) => [k, v.bis])),
+  ...Object.fromEntries(Object.entries(SAISON).map(([k, v]) => [k, v.bis])),
   feiertage: FEIERTAGE_BIS,
   ...Object.fromEntries(FEIERTAGE.de.teile.map(([tag], i) => [`feiertag-${i + 1}`, tag])),
 };

@@ -5440,3 +5440,10 @@ html.bliss-kino-offen, html.bliss-kino-offen body { overflow: hidden; }
 
 /* Gegenprüfung 13.12.2026: Am Desktop stand „Zurück zur Startseite“ in einer Zeile mit „Rechtliches“, der Strich klebte am Knopf */
 .legal-inner > .legal-back { display: table; }
+
+/* Weihnachtsfotos 17.12.2026 (Zeitweiche „weihnachtsbilder“ bis 6.1.2027, app/zeitweiche.js): „Ein Abend im NEO“ zeigt
+   in der Saison weiter zwölf Bilder, sechs Weihnachtsfotos vorn, die letzten sechs bisherigen sind solange nur in der Lightbox.
+   „Das Neo in Bildern“ zeigt ohnehin zwölf, die drei Weihnachtsfotos stehen vorn. Stammt die Seite nach Ablauf noch aus der
+   Stunde davor, blendet die Zeitweiche die Weihnachtsfotos aus; dann stehen in beiden Galerien wieder die bisherigen zwölf. */
+html:not([data-zw-aus~="weihnachtsbilder"]) #galerie .nga-grid .nga-item:nth-child(n+13) { display: none; }
+html[data-zw-aus~="weihnachtsbilder"] #impressionen .nga-grid .nga-item:nth-child(n+13):nth-child(-n+15) { display: block; }
