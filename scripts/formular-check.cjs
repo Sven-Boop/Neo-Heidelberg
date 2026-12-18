@@ -161,6 +161,10 @@ async function trifft(page, selector) {
   const schief = ((gk && gk.meals) || []).filter((m) => m.active !== false && m.showOnTakeAway !== false && m.takeAwayPrice != null && Number(m.price) !== Number(m.takeAwayPrice));
   const tor = await fetch(`${BASIS}/api/sushi/melden`, { method: 'POST' }).catch(() => null);
   pruefe(tor && tor.status === 401, `Sushi-Mail-Tor für den Bestell-Wächter da und gesperrt (HTTP ${tor && tor.status})`);
+  const dtor = await fetch(`${BASIS}/api/sushi/drucken`, { method: 'POST' }).catch(() => null);
+  pruefe(dtor && dtor.status === 401, `Sushi-Druck-Tor für den Bestell-Wächter da und gesperrt (HTTP ${dtor && dtor.status})`);
+  const abhol = await fetch(`${BASIS}/api/sushi/drucker?t=falsch`, { method: 'POST', body: 'ConnectionType=GetRequest' }).catch(() => null);
+  pruefe(abhol && abhol.status === 403, `Abholweg des Küchendruckers da und gesperrt (HTTP ${abhol && abhol.status})`);
   pruefe(!!gk && schief.length === 0, `Gastronaut: Kassenpreis = Shoppreis (${gk ? schief.map((m) => m.translations?.de?.title).join(', ') || 'alle gleich' : 'API nicht erreichbar'})`);
 
   await browser.close();
