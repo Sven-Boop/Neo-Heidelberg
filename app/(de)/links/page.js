@@ -15,6 +15,16 @@ export const metadata = {
   description: 'Silvester buchen, Tisch reservieren, Gutschein verschenken, Sushi & Sashimi Box bestellen, Firmenfeier und Hochzeit anfragen im NEO Heidelberg.',
   robots: { index: false, follow: true },
   alternates: { canonical: 'https://www.neo-heidelberg.de/links' },
+  // Vorschau beim Teilen (Instagram-Bio, WhatsApp): eigene Adresse und Titel statt der Startseite aus dem Layout (Website-Check 18.12.2026)
+  openGraph: {
+    type: 'website',
+    locale: 'de_DE',
+    siteName: 'NEO Bar & Restaurant',
+    url: 'https://www.neo-heidelberg.de/links',
+    title: 'NEO Bar & Restaurant Heidelberg · Links',
+    description: 'Silvester buchen, Tisch reservieren, Gutschein verschenken, Sushi & Sashimi Box bestellen, Firmenfeier und Hochzeit anfragen im NEO Heidelberg.',
+    images: [{ url: 'https://www.neo-heidelberg.de/img/og-neo.jpg', width: 1200, height: 630 }],
+  },
 };
 
 const UTM = 'utm_source=instagram&utm_medium=bio';

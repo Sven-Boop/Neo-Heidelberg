@@ -82,7 +82,10 @@ const FUSS_EN = mitFilm(mitHaeuserLeiste(schneide('<!-- FOOTER -->', null, bodyH
 function verlinkeEn(html, eigeneIds) {
   return html.replace(/href="#([\w-]+)"/g, (ganz, id) => (eigeneIds.has(id) ? ganz : `href="/en#${id}"`));
 }
-const MENU_EN = aktiv(KARTE_EN, 'page-speisekarte');
+// Eigene h1 für /menu und /en/menu wie auf /speisekarte (Website-Check 18.12.2026); auf /en bleibt es ein div, dort gibt es schon eine h1
+const MENU_EN_H1_ALT = '<div class="eyebrow">Winter Menu 2026/27</div>';
+if (!KARTE_EN.includes(MENU_EN_H1_ALT)) throw new Error('seitenTeile: Überzeile der englischen Karte nicht gefunden');
+const MENU_EN = aktiv(KARTE_EN.replace(MENU_EN_H1_ALT, '<h1 class="eyebrow">Winter Menu 2026/27</h1>'), 'page-speisekarte');
 const menuIds = ids(MENU_EN);
 export const menuHtmlEn = sprachZiel(
   verlinkeEn(KOPF_EN, menuIds) + verlinkeEn(MENU_EN, menuIds) + verlinkeEn(FUSS_EN, menuIds),

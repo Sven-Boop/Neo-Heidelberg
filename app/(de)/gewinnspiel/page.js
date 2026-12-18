@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Teilnahmebedingungen Gewinnspiel — NEO Bar & Restaurant Heidelberg',
   robots: { index: false },
+  alternates: { canonical: 'https://www.neo-heidelberg.de/gewinnspiel' },
 };
 
 // Ein Gewinnspiel Sushi-Box auf Instagram, Dezember 2026 (Sven 05.12.2026: „dann mach gewinnspiel bis 17.12“):
